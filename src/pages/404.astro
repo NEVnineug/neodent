@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Facets from '../components/Facets.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+---
+
+<Base title="Сторінку не знайдено" description="Такої сторінки не існує. Перейдіть на головну або оберіть послугу стоматології NeoDent." noindex>
+  <section class="nf">
+    <Facets class="nf__facets" accent />
+    <div class="container nf__inner">
+      <p class="label">Помилка 404</p>
+      <h1 class="display">Сторінку не знайдено</h1>
+      <p class="lead nf__lead">Можливо, посилання застаріло або в адресі помилка. Почніть з головної або оберіть потрібну послугу.</p>
+      <div class="nf__actions">
+        <a href="/" class="btn btn--primary">На головну <Icon name="arrow" class="icon--arrow" /></a>
+        <a href={site.phones[0].href} class="btn btn--ghost-light" data-track="call"><Icon name="phone" /> {site.phones[0].display}</a>
+      </div>
+      <ul class="nf__links" role="list">
+        {services.map((s) => <li><a href={`/${s.slug}`}>{s.navTitle ?? s.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    position: relative;
+    overflow: hidden;
+    background: var(--graphite-800);
+    color: #fff;
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+  }
+  .nf__facets {
+    position: absolute;
+    right: -4%;
+    top: 8%;
+    width: min(520px, 55vw);
+    color: rgba(255, 255, 255, 0.08);
+  }
+  .nf__inner {
+    position: relative;
+  }
+  .nf :global(.label) {
+    color: var(--orange-on-dark);
+  }
+  .nf__lead {
+    color: var(--dark-muted);
+    margin-top: 1.25rem;
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .nf__links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    max-width: 760px;
+  }
+  .nf__links a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: var(--fs-small);
+    transition: border-color 0.2s;
+  }
+  .nf__links a:hover {
+    border-color: var(--orange);
+  }
+</style>

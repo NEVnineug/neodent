@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Контакти', item: site.url + '/contact' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Контакти NeoDent — Кривий Ріг, вул. Лісового, 37"
+  description="Стоматологія NeoDent: м-н Східний-3, вул. Лісового, 37, Кривий Ріг. Телефони +380 96 842 18 09, +380 63 940 23 03. Щодня 09:00–19:00, працюємо на генераторі."
+  jsonLd={ld}
+>
+  <PageHero
+    title="Контакти"
+    label="Як нас знайти"
+    lead="Мікрорайон Східний-3, Кривий Ріг. Приймаємо щодня з 09:00 до 19:00 — і працюємо на генераторі."
+    crumbs={[{ label: 'Контакти' }]}
+  >
+    <Fragment slot="actions">
+      <a href={site.phones[0].href} class="btn btn--primary" data-track="call"><Icon name="phone" /> Зателефонувати</a>
+      <a href={site.address.mapUrl} class="btn btn--ghost-light" target="_blank" rel="noopener"><Icon name="route" /> Прокласти маршрут</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container ct">
+      <div class="ct__cards">
+        <div class="ct__card" data-reveal>
+          <Icon name="phone" class="ct__icon" />
+          <h2 class="ct__title">Телефон</h2>
+          <p class="ct__hint">Зателефонуйте нам — відповімо на запитання й запишемо на прийом.</p>
+          {site.phones.map((p) => <a href={p.href} class="ct__big" data-track="call">{p.display}</a>)}
+        </div>
+        <div class="ct__card" data-reveal style="--d:1">
+          <Icon name="mail" class="ct__icon" />
+          <h2 class="ct__title">Пошта</h2>
+          <p class="ct__hint">Напишіть нам, і ми обов’язково з вами зв’яжемося.</p>
+          {site.emails.map((e) => <a href={`mailto:${e}`} class="ct__link">{e}</a>)}
+        </div>
+        <div class="ct__card" data-reveal style="--d:2">
+          <Icon name="pin" class="ct__icon" />
+          <h2 class="ct__title">Адреса</h2>
+          <address class="ct__addr">
+            {site.address.line1}<br />{site.address.line2}, Україна
+          </address>
+          <a href={site.address.mapUrl} class="link-arrow" target="_blank" rel="noopener">Відкрити в Google Maps <Icon name="arrow-up-right" /></a>
+        </div>
+        <div class="ct__card" data-reveal style="--d:3">
+          <Icon name="clock" class="ct__icon" />
+          <h2 class="ct__title">Графік роботи</h2>
+          <dl class="ct__hours">
+            <div><dt>{site.hours.label}</dt><dd>{site.hours.time}</dd></div>
+          </dl>
+          <p class="ct__gen"><Icon name="bolt" /> {site.generator}</p>
+        </div>
+      </div>
+      <div class="ct__map" data-reveal>
+        <div class="ct__map-fallback">
+          <Icon name="pin" />
+          <p>{site.address.line1}, {site.address.line2}</p>
+          <a href={site.address.mapUrl} class="btn btn--dark btn--sm" target="_blank" rel="noopener">Відкрити карту</a>
+        </div>
+        <iframe
+          src={site.address.mapEmbed}
+          title="Стоматологія NeoDent на Google Maps"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand id="contact-cta" title="Запишіться онлайн" />
+</Base>
+
+<style>
+  .ct {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .ct__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .ct__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .ct__card :global(.ct__icon) {
+    width: 28px;
+    height: 28px;
+    color: var(--orange-ink);
+    margin-bottom: 0.75rem;
+  }
+  .ct__title {
+    font-size: 1.2rem;
+  }
+  .ct__hint {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .ct__big {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding: 0.15rem 0;
+  }
+  .ct__big:hover,
+  .ct__link:hover {
+    color: var(--orange-ink);
+  }
+  .ct__link {
+    font-weight: 550;
+    text-decoration: none;
+    padding: 0.2rem 0;
+    overflow-wrap: anywhere;
+  }
+  .ct__addr {
+    font-style: normal;
+    font-weight: 550;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+  .ct__hours {
+    margin: 0;
+  }
+  .ct__hours div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.3rem;
+  }
+  .ct__hours dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .ct__gen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    padding: 0.4rem 0.8rem 0.4rem 0.6rem;
+    border-radius: 999px;
+    background: var(--orange-tint);
+    color: #6e3210;
+    font-size: var(--fs-small);
+    font-weight: 550;
+  }
+  .ct__gen :global(.icon) {
+    width: 16px;
+    height: 16px;
+    color: var(--orange);
+    fill: var(--orange);
+  }
+  .ct__map {
+    position: relative;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    min-height: 420px;
+    background: var(--graphite-100);
+  }
+  .ct__map-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .ct__map-fallback :global(.icon) {
+    width: 32px;
+    height: 32px;
+    color: var(--orange-ink);
+  }
+  .ct__map iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+  }
+  @media (max-width: 1100px) {
+    .ct {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .ct__cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "name": "NeoDent — стоматологія в Кривому Розі",
+  "short_name": "NeoDent",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#2b2b2b",
+  "theme_color": "#2b2b2b",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" }
+  ]
+}

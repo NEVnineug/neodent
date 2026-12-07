@@ -1,0 +1,22 @@
+---
+/** Decorative line drawing of the faceted tooth from the NeoDent logo. */
+interface Props {
+  class?: string;
+  accent?: boolean;
+}
+const { class: cls = '', accent = false } = Astro.props;
+---
+
+<svg class:list={['facets', cls]} viewBox="-2 -2 104 124" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="currentColor" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <path d="M8 8 42 0 50 10 58 0 92 8 100 30 74 66 64 120 50 70 36 120 26 66 0 30Z" />
+    <path d="M50 10v30M8 8l42 32 42-32M0 30l50 10 50-10M26 66l24-26 24 26M26 66l24 4 24-4M42 0l8 40M58 0l-8 40" />
+  </g>
+  {accent && <path d="M50 10 58 0 92 8 50 40Z" fill="var(--orange)" opacity="0.9" />}
+</svg>
+
+<style>
+  .facets {
+    pointer-events: none;
+  }
+</style>

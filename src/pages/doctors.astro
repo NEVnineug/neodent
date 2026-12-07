@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { doctors, yearsWord } from '../data/doctors';
+import { getService } from '../data/services';
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Лікарі', item: site.url + '/doctors' },
+    ],
+  },
+  ...doctors.map((d) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: d.name,
+    jobTitle: d.role,
+    alumniOf: d.education,
+    worksFor: { '@id': `${site.url}/#clinic` },
+  })),
+];
+---
+
+<Base
+  title="Лікарі стоматології NeoDent — Кривий Ріг"
+  description="Лікарі клініки NeoDent: головний лікар Віктор Бороденко (40 років досвіду), Любов Попело (35 років), хірург-імплантолог Артем Нечай (11 років)."
+  jsonLd={ld}
+>
+  <PageHero
+    title="Наші лікарі"
+    label="Команда"
+    lead="Терапевти, ортопеди, хірурги-імплантологи, пародонтологи й дитячі стоматологи — лікарі, які ведуть пацієнта від діагностики до результату."
+    crumbs={[{ label: 'Лікарі' }]}
+  >
+    <ul class="dnav" role="list">
+      {
+        doctors.map((d) => (
+          <li>
+            <a href={`#${d.id}`}>
+              <span class="dnav__name">{d.shortName}</span>
+              <span class="dnav__exp">{d.experience} {yearsWord(d.experience)} досвіду</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
+
+  <section class="section">
+    <div class="container docs">
+      {
+        doctors.map((d, i) => (
+          <article class:list={['doc', { 'doc--rev': i % 2 === 1 }]} id={d.id} aria-labelledby={`${d.id}-name`}>
+            <div class="doc__media facet-tl" data-reveal>
+              <Img src={d.photo} alt={`${d.name}, ${d.role.toLowerCase()}`} sizes="(min-width: 1024px) 480px, 90vw" widths={[400, 600]} />
+            </div>
+            <div class="doc__body">
+              {d.badge && <p class="label" data-reveal>{d.badge}</p>}
+              <h2 class="h2 doc__name" id={`${d.id}-name`} data-reveal>{d.name}</h2>
+              <p class="doc__role" data-reveal>{d.role}</p>
+
+              <dl class="doc__stats" data-reveal>
+                <div>
+                  <dt>Досвід роботи</dt>
+                  <dd><strong>{d.experience}</strong> {yearsWord(d.experience)}</dd>
+                </div>
+                <div>
+                  <dt>Освіта</dt>
+                  <dd class="doc__edu"><Icon name="graduation" /> {d.education}</dd>
+                </div>
+              </dl>
+
+              <div class="doc__block" data-reveal>
+                <p class="doc__h">Спеціалізація</p>
+                <ul class="chips" role="list">
+                  {d.specialization.map((s) => <li class="chip">{s}</li>)}
+                </ul>
+              </div>
+
+              <div class="doc__block" data-reveal>
+                <p class="doc__h">Кваліфікація</p>
+                <p class="doc__roles">{d.roles.join(' · ')}</p>
+              </div>
+
+              <div class="doc__actions" data-reveal>
+                <button type="button" class="btn btn--primary" data-book data-book-doctor={d.name}>
+                  Записатися до лікаря <Icon name="arrow" class="icon--arrow" />
+                </button>
+                <div class="doc__links">
+                  {d.services.slice(0, 3).map((slug) => {
+                    const s = getService(slug)!;
+                    return <a href={`/${slug}`}>{s.navTitle ?? s.title}</a>;
+                  })}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand id="doctors-cta" title="Оберіть лікаря та зручний час" text="Залиште номер — адміністратор передзвонить, відповість на запитання й запише вас до потрібного спеціаліста." />
+</Base>
+
+<style>
+  .dnav {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.25rem;
+  }
+  .dnav a {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.7rem 1.1rem;
+    min-height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--r);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .dnav a:hover {
+    border-color: var(--orange);
+    background: rgba(219, 105, 35, 0.1);
+  }
+  .dnav__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: #fff;
+  }
+  .dnav__exp {
+    font-size: var(--fs-xs);
+    color: var(--dark-muted);
+  }
+  .docs {
+    display: grid;
+    gap: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+  .doc {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .doc--rev .doc__media {
+    order: 2;
+  }
+  .doc__media {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #d6d9dd;
+  }
+  .doc__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .doc__role {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: var(--fs-lead);
+  }
+  .doc__stats {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 3rem;
+    margin: 2rem 0 0;
+    padding: 1.5rem 0;
+    border-block: 1px solid var(--line);
+  }
+  .doc__stats dt {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .doc__stats dd {
+    margin: 0;
+  }
+  .doc__stats strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.75rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--orange-ink);
+  }
+  .doc__edu {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-weight: 550;
+    line-height: 1.4;
+    padding-top: 0.35rem;
+  }
+  .doc__edu .icon {
+    width: 22px;
+    height: 22px;
+    color: var(--orange);
+    flex: none;
+  }
+  .doc__block {
+    margin-top: 1.75rem;
+  }
+  .doc__h {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--fs-small);
+    margin-bottom: 0.75rem;
+  }
+  .doc__roles {
+    color: var(--ink-2);
+  }
+  .doc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2.25rem;
+  }
+  .doc__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: var(--fs-small);
+  }
+  .doc__links a {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+  }
+  .doc__links a:hover {
+    color: var(--orange-ink);
+    text-decoration-color: currentColor;
+  }
+  @media (max-width: 900px) {
+    .doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .doc--rev .doc__media {
+      order: 0;
+    }
+    .doc__media {
+      max-width: 460px;
+    }
+  }
+  @media (max-width: 480px) {
+    .doc__stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

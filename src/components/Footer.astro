@@ -1,0 +1,201 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="/" class="footer__logo" aria-label="NeoDent — на головну"><Logo /></a>
+        <p class="footer__about">
+          {site.positioning}. Діагностика та лікування зубів для всієї родини в Кривому Розі.
+        </p>
+        <p class="footer__gen"><Icon name="bolt" /> {site.generator}</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Послуги">
+        <p class="footer__title">Послуги</p>
+        <ul role="list" class="footer__links footer__links--2col">
+          {services.map((s) => <li><a href={`/${s.slug}`}>{s.navTitle ?? s.title}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Клініка">
+        <p class="footer__title">Клініка</p>
+        <ul role="list" class="footer__links">
+          <li><a href="/doctors">Наші лікарі</a></li>
+          <li><a href="/about-us">Про клініку</a></li>
+          <li><a href="/about-us#certificates">Сертифікати</a></li>
+          <li><a href="/reviews">Відгуки</a></li>
+          <li><a href="/contact">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__title">Контакти</p>
+        <address class="footer__contacts">
+          <a href={site.address.mapUrl} target="_blank" rel="noopener">
+            <Icon name="pin" />
+            <span>{site.address.line1}<br />{site.address.line2}</span>
+          </a>
+          {
+            site.phones.map((p) => (
+              <a href={p.href} data-track="call" class="footer__phone">
+                <Icon name="phone" />
+                <span>{p.display}</span>
+              </a>
+            ))
+          }
+          {
+            site.emails.map((e) => (
+              <a href={`mailto:${e}`}>
+                <Icon name="mail" />
+                <span>{e}</span>
+              </a>
+            ))
+          }
+          <p><Icon name="clock" /><span>{site.hours.label}: {site.hours.time}</span></p>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} NeoDent Dental Center. Усі права захищені.</p>
+      <a href="#main" class="footer__top">Нагору <Icon name="arrow" /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--graphite-900);
+    color: var(--dark-muted);
+    font-size: var(--fs-small);
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+  .footer__grid {
+    display: grid;
+    gap: 2.75rem 2.5rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
+    padding-bottom: 3.5rem;
+  }
+  .footer__logo {
+    display: inline-block;
+    color: #fff;
+    margin-bottom: 1.4rem;
+  }
+  .footer__logo :global(.logo) {
+    width: 180px;
+  }
+  .footer__about {
+    max-width: 28em;
+    line-height: 1.6;
+  }
+  .footer__gen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+    padding: 0.45rem 0.85rem 0.45rem 0.65rem;
+    border: 1px solid rgba(219, 105, 35, 0.45);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 550;
+  }
+  .footer__gen .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--orange);
+    fill: var(--orange);
+  }
+  .footer__title {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 1.1rem;
+  }
+  .footer__links {
+    list-style: none;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .footer__links--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .footer__links a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer__links a:hover {
+    color: #fff;
+  }
+  .footer__contacts {
+    font-style: normal;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .footer__contacts a,
+  .footer__contacts p {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    text-decoration: none;
+    margin: 0;
+    line-height: 1.45;
+    transition: color 0.2s;
+  }
+  .footer__contacts a:hover {
+    color: #fff;
+  }
+  .footer__contacts .icon {
+    width: 17px;
+    height: 17px;
+    margin-top: 1px;
+    color: var(--orange);
+  }
+  .footer__phone {
+    color: #fff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1.5rem calc(1.5rem + var(--mobilebar-h, 0px));
+    border-top: 1px solid var(--dark-line);
+    font-size: var(--fs-xs);
+  }
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: #fff;
+    min-height: 44px;
+  }
+  .footer__top .icon {
+    width: 16px;
+    height: 16px;
+    transform: rotate(-90deg);
+  }
+  @media (max-width: 1080px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .footer__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

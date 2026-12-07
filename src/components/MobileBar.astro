@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<div class="mbar" aria-label="Швидкі дії">
+  <a href={site.phones[0].href} class="mbar__call" data-track="call">
+    <Icon name="phone" />
+    Зателефонувати
+  </a>
+  <button type="button" class="mbar__book" data-book>
+    <Icon name="calendar" />
+    Записатися
+  </button>
+</div>
+
+<style>
+  .mbar {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    :global(:root) {
+      --mobilebar-h: 72px;
+    }
+    .mbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: rgba(31, 31, 31, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateY(110%);
+      transition: transform 0.35s var(--ease);
+    }
+    :global(.mbar-visible) .mbar {
+      transform: none;
+    }
+    .mbar a,
+    .mbar button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 50px;
+      border-radius: var(--r);
+      font-family: var(--font-display);
+      font-weight: 650;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .mbar__call {
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      background: transparent;
+    }
+    .mbar__book {
+      background: var(--orange);
+      color: #1a1a1a;
+    }
+    .mbar .icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+</style>

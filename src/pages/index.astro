@@ -1,0 +1,810 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Facets from '../components/Facets.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Gallery from '../components/Gallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { doctors } from '../data/doctors';
+import { reviews } from '../data/reviews';
+import hero from '../assets/img/hero.jpg';
+import work10 from '../assets/clinic/work10.jpg';
+import work14 from '../assets/clinic/work14.jpg';
+import work16 from '../assets/clinic/work16.jpg';
+import work5 from '../assets/clinic/work5.jpg';
+import work8 from '../assets/clinic/work8.jpg';
+import work9 from '../assets/clinic/work9.jpg';
+import work11 from '../assets/clinic/work11.jpg';
+import work12 from '../assets/clinic/work12.jpg';
+import work13 from '../assets/clinic/work13.jpg';
+import work15 from '../assets/clinic/work15.jpg';
+import penguin from '../assets/implant/penguin-measure.jpg';
+
+const pillars = [
+  {
+    icon: 'microscope',
+    title: 'Новітнє обладнання',
+    text: 'Digital-технології та найкращі досягнення світової медицини — від дентального мікроскопа до контролю стабільності імплантатів.',
+  },
+  {
+    icon: 'shield',
+    title: 'Безболісно й безпечно',
+    text: 'Новий рівень безболісності, безпеки та комфорту лікування. Сертифіковані протоколи стерилізації.',
+  },
+  {
+    icon: 'family',
+    title: 'Для всієї родини',
+    text: 'Діагностика та лікування зубів для дорослих і дітей — малюків лікуємо в ігровій формі.',
+  },
+  {
+    icon: 'team',
+    title: 'Злагоджена команда',
+    text: 'Хірург, терапевт, ортопед і зубний технік працюють у тісній співпраці над кожним випадком.',
+  },
+] as const;
+
+const clinic = [
+  { src: work11, alt: 'Лікування в сучасному стоматологічному кріслі' },
+  { src: work5, alt: 'Пацієнтка оцінює результат лікування у дзеркалі' },
+  { src: work13, alt: 'Лікування зубів під мікроскопом' },
+  { src: work9, alt: 'Лікар розмовляє з пацієнткою перед процедурою' },
+  { src: work12, alt: 'Лікарка NeoDent за роботою' },
+  { src: work15, alt: 'Кабінет із дентальним мікроскопом' },
+  { src: work16, alt: 'Лампа для відбілювання Magic Smile' },
+];
+
+const latest = reviews.slice(0, 8);
+---
+
+<Base
+  title="Стоматологія NeoDent — Кривий Ріг: лікування, імплантація, естетика"
+  description="Клініка естетичної стоматології та дентальної імплантації в Кривому Розі. Лікування зубів для всієї родини, мікроскоп, імплантація. Щодня 09:00–19:00."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <Facets class="hero__facets" />
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="label hero__label">Стоматологія для всієї родини · Кривий Ріг</p>
+        <h1 class="display hero__title">Ми створюємо ідеальні посмішки</h1>
+        <p class="hero__lead">
+          Клініка естетичної стоматології та дентальної імплантації. Новітнє обладнання, digital-технології і
+          лікування під мікроскопом — безболісно, безпечно й комфортно.
+        </p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--primary" data-book>
+            Записатися на огляд <Icon name="arrow" class="icon--arrow" />
+          </button>
+          <a href={site.phones[0].href} class="btn btn--ghost-light" data-track="call">
+            <Icon name="phone" />
+            {site.phones[0].display}
+          </a>
+        </div>
+        <ul class="hero__facts" role="list">
+          <li>
+            <Icon name="clock" />
+            <span><strong>Щодня</strong> 09:00–19:00</span>
+          </li>
+          <li>
+            <Icon name="bolt" />
+            <span><strong>Працюємо</strong> на генераторі</span>
+          </li>
+          <li>
+            <Icon name="pin" />
+            <span><strong>м-н Східний-3</strong> вул. Лісового, 37</span>
+          </li>
+        </ul>
+      </div>
+      <div class="hero__media">
+        <div class="hero__img facet-tl">
+          <Img
+            src={hero}
+            alt="Лікарка-стоматолог проводить огляд усміхненої пацієнтки"
+            sizes="(min-width: 1024px) 640px, 100vw"
+            priority
+            widths={[480, 640, 900, 1280]}
+          />
+        </div>
+        <div class="hero__badge hero__badge--exp">
+          <strong>40</strong>
+          <span>років досвіду<br />головного лікаря</span>
+        </div>
+        <div class="hero__badge hero__badge--mic">
+          <Icon name="microscope" />
+          <span>Лікування під мікроскопом<br /><b>збільшення 20–30×</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">Послуги</p>
+          <h2 class="h2" id="services-title">Усе для здоров’я та краси зубів — в одній клініці</h2>
+        </div>
+        <div data-reveal style="--d:1">
+          <p class="lead">Від профілактичного огляду й лікування карієсу до імплантації та вінірів. Оберіть напрям, щоб дізнатися більше.</p>
+          <a href="/services" class="link-arrow home-all">Усі послуги <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <ServiceIndex />
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section section--paper why" aria-labelledby="why-title">
+    <div class="container why__inner">
+      <div class="why__media" data-reveal>
+        <div class="why__img1 facet-tl">
+          <Img src={work10} alt="Лікарка NeoDent оглядає пацієнтку" sizes="(min-width: 1024px) 460px, 80vw" aspect={3 / 4} widths={[460, 700, 920]} />
+        </div>
+        <div class="why__img2">
+          <Img src={work8} alt="Лікар NeoDent з маленькою пацієнткою після прийому" sizes="(min-width: 1024px) 260px, 40vw" aspect={3 / 4} widths={[260, 400, 520]} />
+        </div>
+      </div>
+      <div class="why__text">
+        <p class="label" data-reveal>Чому NeoDent</p>
+        <h2 class="h2" id="why-title" data-reveal>Здоров’я пацієнта — найвища цінність у нашій роботі</h2>
+        <p class="lead why__lead" data-reveal>
+          NeoDent — клініка для діагностики та лікування зубів усієї родини в Кривому Розі. Ми володіємо сучасними
+          технологіями лікування та надаємо лише якісні й професійні послуги, а наші пацієнти залишають про нас
+          теплі відгуки.
+        </p>
+        <ul class="pillars" role="list">
+          {
+            pillars.map((p, i) => (
+              <li class="pillar" data-reveal style={`--d:${i}`}>
+                <span class="pillar__icon">
+                  <Icon name={p.icon} />
+                </span>
+                <h3 class="pillar__title">{p.title}</h3>
+                <p class="pillar__text">{p.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section class="section section--dark tech" aria-labelledby="tech-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">Технології</p>
+          <h2 class="h2" id="tech-title">Обладнання, що робить лікування точним і безболісним</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:1">
+          Новітнє обладнання та високоточні digital-технології дозволили створити новий рівень безпеки й комфорту для пацієнтів.
+        </p>
+      </div>
+      <div class="bento">
+        <a href="/lecheniye-pod-mikroskopom" class="tile tile--a" data-reveal>
+          <div class="tile__img">
+            <Img src={work14} alt="Дентальний мікроскоп у клініці NeoDent" sizes="(min-width: 1024px) 420px, 100vw" aspect={4 / 5} widths={[420, 640, 840]} />
+          </div>
+          <div class="tile__body">
+            <p class="tile__kpi">20–30×</p>
+            <h3 class="tile__title">Дентальний мікроскоп</h3>
+            <p class="tile__text">Збільшення, що дозволяє врахувати найдрібніші нюанси під час лікування каналів, реставрації та протезування.</p>
+            <span class="tile__more">Лікування під мікроскопом <Icon name="arrow" /></span>
+          </div>
+        </a>
+        <a href="/implantacija" class="tile tile--b" data-reveal style="--d:1">
+          <div class="tile__img tile__img--white">
+            <Img src={penguin} alt="Вимірювання стабільності імплантату приладом Penguin RFA" sizes="(min-width: 1024px) 380px, 100vw" aspect={16 / 10} widths={[380, 600, 811]} />
+          </div>
+          <div class="tile__body">
+            <h3 class="tile__title">Penguin RFA</h3>
+            <p class="tile__text">Точне й об’єктивне вимірювання стабільності імплантату (ISQ) перед навантаженням.</p>
+            <span class="tile__more">Імплантація <Icon name="arrow" /></span>
+          </div>
+        </a>
+        <a href="/teeth-whitening" class="tile tile--c" data-reveal style="--d:2">
+          <div class="tile__img">
+            <Img src={work16} alt="Лампа для відбілювання зубів Magic Smile у клініці" sizes="(min-width: 1024px) 380px, 100vw" aspect={16 / 10} widths={[380, 600, 800]} />
+          </div>
+          <div class="tile__body">
+            <h3 class="tile__title">Magic Smile</h3>
+            <p class="tile__text">LED-відбілювання холодним світлом: на 2–10 тонів світліше за шкалою Vita без нагріву емалі.</p>
+            <span class="tile__more">Відбілювання <Icon name="arrow" /></span>
+          </div>
+        </a>
+        <a href="/parodontologija" class="tile tile--d tile--text" data-reveal style="--d:1">
+          <Icon name="sparkle" class="tile__icon" />
+          <h3 class="tile__title">Air Flow та ультразвук</h3>
+          <p class="tile__text">Делікатне зняття каменю, пігменту та м’яких відкладень — без содовмісних порошків.</p>
+          <span class="tile__more">Пародонтологія <Icon name="arrow" /></span>
+        </a>
+        <a href="/implantacija" class="tile tile--e tile--text" data-reveal style="--d:2">
+          <Icon name="tooth" class="tile__icon" />
+          <h3 class="tile__title">Тромбоконцентрат</h3>
+          <p class="tile__text">Пришвидшує загоєння після імплантації та синус-ліфтингу — швидко й без дискомфорту.</p>
+          <span class="tile__more">Детальніше <Icon name="arrow" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section class="section" aria-labelledby="doctors-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">Лікарі</p>
+          <h2 class="h2" id="doctors-title">Лікарі, яким довіряють свої усмішки</h2>
+        </div>
+        <div data-reveal style="--d:1">
+          <p class="lead">Терапевти, ортопеди, хірурги-імплантологи з багаторічною практикою — від діагностики до результату.</p>
+          <a href="/doctors" class="link-arrow home-all">Усі лікарі <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="doctors-grid">
+        {doctors.map((d, i) => <DoctorCard doctor={d} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINIC -->
+  <section class="section section--paper" aria-labelledby="clinic-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">Клініка</p>
+          <h2 class="h2" id="clinic-title">Зазирніть до нас у клініку</h2>
+        </div>
+        <div data-reveal style="--d:1">
+          <p class="lead">Справжні фото наших кабінетів, лікарів і пацієнтів. Затишно, спокійно — і зовсім не страшно.</p>
+          <a href="/about-us" class="link-arrow home-all">Про клініку <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <Gallery items={clinic} group="clinic" layout="strip" sizes="(min-width: 1024px) 320px, 70vw" />
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews" aria-labelledby="reviews-title" data-carousel>
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">Відгуки</p>
+          <h2 class="h2" id="reviews-title">Що кажуть пацієнти</h2>
+        </div>
+        <div class="reviews__aside" data-reveal style="--d:1">
+          <p class="lead">{reviews.length} відгуків від пацієнтів, які довірили нам свої усмішки.</p>
+          <div class="reviews__nav">
+            <a href="/reviews" class="link-arrow">Читати всі відгуки <Icon name="arrow" /></a>
+            <div class="reviews__btns">
+              <button type="button" class="cbtn" aria-label="Попередні відгуки" data-carousel-prev><Icon name="arrow-left" /></button>
+              <button type="button" class="cbtn" aria-label="Наступні відгуки" data-carousel-next><Icon name="arrow" /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="reviews__track" role="list" tabindex="0" aria-label="Відгуки пацієнтів" data-carousel-track>
+        {
+          latest.map((r) => (
+            <li class="reviews__item">
+              <ReviewCard review={r} clamp />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand id="home-cta" />
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--graphite-800);
+    color: var(--dark-ink);
+    overflow: hidden;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 5vw, 6.5rem);
+  }
+  .hero__facets {
+    position: absolute;
+    left: -8%;
+    bottom: -38%;
+    width: min(760px, 90vw);
+    color: rgba(255, 255, 255, 0.06);
+  }
+  .hero__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .hero__label {
+    color: var(--orange-on-dark);
+  }
+  .hero__title {
+    color: #fff;
+    max-width: 11em;
+  }
+  .hero__lead {
+    margin-top: 1.5rem;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--dark-muted);
+    max-width: 33em;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .hero__facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+    border-top: 1px solid var(--dark-line);
+  }
+  .hero__facts li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    padding: 1.1rem 1rem 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    color: var(--dark-muted);
+  }
+  .hero__facts li + li {
+    padding-left: 1rem;
+    border-left: 1px solid var(--dark-line);
+  }
+  .hero__facts strong {
+    display: block;
+    color: #fff;
+    font-weight: 600;
+  }
+  .hero__facts .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--orange);
+    margin-top: 2px;
+  }
+  .hero__media {
+    position: relative;
+  }
+  .hero__img {
+    aspect-ratio: 5 / 6;
+    max-height: 640px;
+    width: 100%;
+    overflow: hidden;
+    background: var(--graphite-700);
+  }
+  .hero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% center;
+    animation: hero-zoom 1.6s var(--ease) both;
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.06);
+    }
+  }
+  .hero__badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: #fff;
+    color: var(--ink);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.25rem;
+    animation: badge-in 0.9s var(--ease) both;
+  }
+  .hero__badge--exp {
+    left: -1.75rem;
+    bottom: 2.25rem;
+    animation-delay: 0.35s;
+  }
+  .hero__badge--exp strong {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--orange-ink);
+  }
+  .hero__badge--exp span {
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .hero__badge--mic {
+    right: 1.25rem;
+    top: 1.25rem;
+    background: rgba(31, 31, 31, 0.82);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    padding: 0.8rem 1rem;
+    animation-delay: 0.55s;
+  }
+  .hero__badge--mic b {
+    color: var(--orange-on-dark);
+    font-weight: 600;
+  }
+  .hero__badge--mic .icon {
+    width: 26px;
+    height: 26px;
+    color: var(--orange);
+  }
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @media (max-width: 1023px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero__media {
+      max-width: 640px;
+    }
+    .hero__img {
+      aspect-ratio: 4 / 3;
+    }
+    .hero__badge--exp {
+      left: 1rem;
+      bottom: 1rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero__facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero__facts li,
+    .hero__facts li + li {
+      padding: 0.9rem 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .hero__facts strong {
+      display: inline;
+    }
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+    .hero__badge--exp strong {
+      font-size: 2rem;
+    }
+    .hero__badge--mic {
+      display: none;
+    }
+  }
+
+  .home-all {
+    margin-top: 1rem;
+  }
+
+  /* WHY */
+  .why__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .why__media {
+    position: relative;
+    padding-bottom: 12%;
+    padding-right: 18%;
+  }
+  .why__img1 {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+  .why__img1 :global(img),
+  .why__img2 :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .why__img2 {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    border: 6px solid var(--paper);
+    box-shadow: var(--shadow);
+  }
+  .why__lead {
+    margin-top: 1.25rem;
+  }
+  .pillars {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+    margin-top: 2.75rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .pillar__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r);
+    background: #fff;
+    color: var(--orange-ink);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1rem;
+  }
+  .pillar__icon .icon {
+    width: 24px;
+    height: 24px;
+  }
+  .pillar__title {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .pillar__text {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+  @media (max-width: 960px) {
+    .why__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .why__media {
+      max-width: 520px;
+    }
+  }
+  @media (max-width: 560px) {
+    .pillars {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* TECH bento */
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--graphite-700);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--dark-ink);
+    transition:
+      transform 0.45s var(--ease),
+      border-color 0.3s,
+      background-color 0.3s;
+  }
+  .tile:hover {
+    border-color: rgba(219, 105, 35, 0.6);
+    transform: translateY(-3px);
+  }
+  .tile--a {
+    grid-row: span 2;
+  }
+  .tile__img {
+    overflow: hidden;
+    background: var(--graphite-600);
+  }
+  .tile__img--white {
+    background: #fff;
+  }
+  .tile--a .tile__img {
+    flex: 1;
+    min-height: 280px;
+  }
+  .tile--b .tile__img,
+  .tile--c .tile__img {
+    aspect-ratio: 16 / 10;
+  }
+  .tile__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .tile__img--white :global(img) {
+    object-fit: contain;
+  }
+  .tile:hover .tile__img :global(img) {
+    transform: scale(1.04);
+  }
+  .tile__body {
+    padding: 1.5rem 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .tile--text {
+    padding: 1.75rem 1.5rem 1.6rem;
+    gap: 0.5rem;
+  }
+  .tile__kpi {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--orange-on-dark);
+    margin-bottom: 0.25rem;
+  }
+  .tile__title {
+    font-size: 1.2rem;
+    color: #fff;
+  }
+  .tile__text {
+    font-size: var(--fs-small);
+    color: var(--dark-muted);
+  }
+  .tile__icon {
+    width: 32px;
+    height: 32px;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+  .tile__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-small);
+    color: #fff;
+  }
+  .tile__more .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--orange);
+    transition: transform 0.3s var(--ease);
+  }
+  .tile:hover .tile__more .icon {
+    transform: translateX(4px);
+  }
+  @media (max-width: 1023px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tile--a {
+      grid-row: auto;
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+    .tile--a .tile__img {
+      flex: 0 0 45%;
+      min-height: 320px;
+    }
+    .tile--a .tile__body {
+      justify-content: center;
+      padding: 2rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tile--a {
+      flex-direction: column;
+    }
+    .tile--a .tile__img {
+      flex: none;
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+    .tile--a .tile__body {
+      padding: 1.5rem;
+    }
+  }
+
+  /* DOCTORS */
+  .doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+  @media (max-width: 900px) {
+    .doctors-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .doctors-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* REVIEWS */
+  .reviews__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .reviews__btns {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .cbtn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      opacity 0.2s;
+  }
+  .cbtn:hover:not(:disabled) {
+    background: var(--graphite-800);
+    border-color: var(--graphite-800);
+    color: #fff;
+  }
+  .cbtn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .reviews__track {
+    list-style: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2rem) / 3);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .reviews__track::-webkit-scrollbar {
+    display: none;
+  }
+  .reviews__item {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  @media (max-width: 1023px) {
+    .reviews__track {
+      grid-auto-columns: calc((100% - 1rem) / 2);
+    }
+  }
+  @media (max-width: 640px) {
+    .reviews__track {
+      grid-auto-columns: 86%;
+    }
+  }
+</style>

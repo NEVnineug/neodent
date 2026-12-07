@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { type Review, formatDate } from '../data/reviews';
+
+interface Props {
+  review: Review;
+  clamp?: boolean;
+}
+const { review, clamp = false } = Astro.props;
+---
+
+<figure class:list={['rcard', { 'rcard--clamp': clamp }]}>
+  <Icon name="quote" class="rcard__q" />
+  <blockquote class="rcard__text"><p>{review.text}</p></blockquote>
+  <figcaption class="rcard__by">
+    <span class="rcard__avatar" aria-hidden="true">{review.name.charAt(0)}</span>
+    <span>
+      <span class="rcard__name">{review.name}</span>
+      <time datetime={review.date} class="rcard__date">{formatDate(review.date)}</time>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .rcard {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    height: 100%;
+  }
+  .rcard__q {
+    width: 30px;
+    height: 30px;
+    color: var(--orange);
+    fill: var(--orange);
+    stroke: none;
+  }
+  .rcard__text {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .rcard--clamp .rcard__text p {
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rcard__by {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .rcard__avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--graphite-800);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 650;
+    flex: none;
+  }
+  .rcard__name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  .rcard__date {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

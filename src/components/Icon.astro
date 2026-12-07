@@ -1,0 +1,55 @@
+---
+/** Minimal stroke icon set (24px grid, 1.6 stroke) drawn for this site. */
+interface Props {
+  name: keyof typeof paths;
+  class?: string;
+  size?: number;
+}
+const paths = {
+  arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  'arrow-up-right': '<path d="M7 17 17 7M8 7h9v9"/>',
+  'arrow-left': '<path d="M20 12H5M11 6l-6 6 6 6"/>',
+  phone:
+    '<path d="M5.5 3.5h3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2Z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 6.5 8 6 8-6"/>',
+  bolt: '<path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12L13 3Z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  quote:
+    '<path d="M10 7.5C6.8 8.3 5 10.6 5 14v2.5h4.5V12H7.3c.2-1.6 1.2-2.6 2.7-3.1V7.5ZM19 7.5c-3.2.8-5 3.1-5 6.5v2.5h4.5V12h-2.2c.2-1.6 1.2-2.6 2.7-3.1V7.5Z"/>',
+  microscope:
+    '<path d="M9 4.5 13.5 3l2.6 7.4-4.5 1.6L9 4.5Z"/><path d="M11.8 12 10 14.5M6 21h12M14 21a5 5 0 0 0 1.7-9.7"/><path d="M8.5 18h7"/>',
+  shield: '<path d="M12 3.5 5 6v5.5c0 4.4 3 7.9 7 9 4-1.1 7-4.6 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  family:
+    '<circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="9" r="2"/><path d="M3.5 20v-3.5A4.5 4.5 0 0 1 8 12a4.5 4.5 0 0 1 4.5 4.5V20M13.5 20v-2.5a3 3 0 0 1 6 0V20"/>',
+  team: '<circle cx="12" cy="8" r="3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><path d="M4 11.5a2.3 2.3 0 1 1 1.8-3.8M20 11.5a2.3 2.3 0 1 0-1.8-3.8"/>',
+  tooth:
+    '<path d="M7.5 3.5c1.6 0 2.6.8 4.5.8s2.9-.8 4.5-.8c2.4 0 4 2 4 4.6 0 2.7-1.5 4.2-2 6.4-.6 2.8-.9 6-2.6 6-1.9 0-1.6-5-3.9-5s-2 5-3.9 5c-1.7 0-2-3.2-2.6-6-.5-2.2-2-3.7-2-6.4 0-2.6 1.6-4.6 4-4.6Z"/>',
+  sparkle: '<path d="M12 3.5 13.8 10l6.7 2-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2L12 3.5Z"/>',
+  zoom: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/>',
+  route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
+  calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  graduation: '<path d="m2.5 9.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.7V16c1.5 1.5 3.5 2.3 5.5 2.3s4-.8 5.5-2.3v-4.3M21.5 9.5v5"/>',
+};
+const { name, class: cls = '', size } = Astro.props;
+---
+
+<svg
+  class:list={['icon', `icon--${name}`, cls]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  width={size}
+  height={size}
+  set:html={paths[name]}
+/>

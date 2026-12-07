@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { categories, servicesByCategory, services } from '../data/services';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Послуги', item: site.url + '/services' },
+  ],
+};
+let n = 0;
+---
+
+<Base
+  title="Послуги стоматології NeoDent у Кривому Розі"
+  description="Терапія, лікування під мікроскопом, імплантація, протезування, хірургія, естетична та дитяча стоматологія, ортодонтія, пародонтологія. Стоматологія NeoDent, Кривий Ріг."
+  jsonLd={[breadcrumbLd]}
+>
+  <PageHero
+    title="Послуги високої якості для всієї родини"
+    label="Послуги клініки"
+    lead={`${services.length} напрямів стоматології в одній клініці: від профілактики й лікування карієсу до імплантації, протезування та естетики усмішки.`}
+    crumbs={[{ label: 'Послуги' }]}
+  >
+    <nav class="jump" aria-label="Категорії послуг">
+      {
+        categories.map((c) => (
+          <a href={`#${c.id}`} class="jump__link">
+            <span>{c.title}</span>
+            <small>{servicesByCategory(c.id).length}</small>
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+
+  {
+    categories.map((cat, ci) => (
+      <section class:list={['section', 'cat', { 'section--paper': ci % 2 === 1 }]} id={cat.id} aria-labelledby={`${cat.id}-title`}>
+        <div class="container">
+          <div class="cat__head" data-reveal>
+            <h2 class="h2" id={`${cat.id}-title`}>{cat.title}</h2>
+            <p class="lead">{cat.text}</p>
+          </div>
+          <div class="cat__grid">
+            {servicesByCategory(cat.id).map((s) => (
+              <ServiceCard service={s} index={n++} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand
+    id="services-cta"
+    title="Не знаєте, який напрям вам потрібен?"
+    text="Запишіться на комплексний огляд порожнини рота на професійному обладнанні — лікар оцінить стан зубів і порадить оптимальний план лікування."
+  />
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.25rem;
+  }
+  .jump__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--r);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .jump__link small {
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    border-radius: var(--r-sm);
+    background: rgba(255, 255, 255, 0.1);
+    font-size: var(--fs-xs);
+  }
+  .jump__link:hover {
+    border-color: var(--orange);
+    background: rgba(219, 105, 35, 0.1);
+  }
+  .cat__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 3rem;
+    align-items: end;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .cat__head .lead {
+    justify-self: end;
+    text-align: right;
+  }
+  .cat__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .cat__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cat__head .lead {
+      justify-self: start;
+      text-align: left;
+    }
+  }
+</style>

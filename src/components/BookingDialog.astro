@@ -1,0 +1,191 @@
+---
+import Icon from './Icon.astro';
+import BookingForm from './BookingForm.astro';
+import { site } from '../data/site';
+---
+
+<dialog class="booking" id="booking" aria-labelledby="booking-title" data-booking>
+  <div class="booking__panel">
+    <button type="button" class="booking__close" aria-label="Закрити" data-booking-close>
+      <Icon name="close" />
+    </button>
+    <aside class="booking__aside on-dark">
+      <p class="label">Запис на прийом</p>
+      <p class="booking__aside-title">Запрошуємо на комплексний огляд порожнини рота</p>
+      <p class="booking__aside-text">
+        На професійному стоматологічному обладнанні. Залиште номер — адміністратор передзвонить і підбере зручний час.
+      </p>
+      <ul class="booking__facts" role="list">
+        <li><Icon name="clock" /> {site.hours.label} {site.hours.time}</li>
+        <li><Icon name="bolt" /> {site.generator}</li>
+        <li><Icon name="pin" /> {site.address.line1}</li>
+      </ul>
+      <div class="booking__phones">
+        <p>Або зателефонуйте:</p>
+        {site.phones.map((p) => <a href={p.href} data-track="call">{p.display}</a>)}
+      </div>
+    </aside>
+    <div class="booking__main">
+      <h2 id="booking-title" class="booking__title">Записатися на огляд</h2>
+      <BookingForm id="booking-form" compact />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .booking {
+    width: min(960px, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.5);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .booking[open] {
+    animation: booking-in 0.35s var(--ease);
+  }
+  .booking::backdrop {
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(3px);
+  }
+  @keyframes booking-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+  }
+  .booking__panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .booking__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r);
+    border: 0;
+    background: var(--graphite-100);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .booking__close:hover {
+    background: var(--graphite-200);
+  }
+  .booking__aside {
+    position: relative;
+    background: var(--graphite-800);
+    color: var(--dark-ink);
+    padding: 2.5rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+  }
+  .booking__aside::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 220px;
+    height: 220px;
+    background: var(--orange);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    opacity: 0.08;
+  }
+  .booking__aside .label {
+    margin-bottom: 0;
+  }
+  .booking__aside-title {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .booking__aside-text {
+    color: var(--dark-muted);
+    font-size: var(--fs-small);
+  }
+  .booking__facts {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    font-size: var(--fs-small);
+  }
+  .booking__facts li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .booking__facts .icon {
+    width: 17px;
+    height: 17px;
+    color: var(--orange);
+  }
+  .booking__phones {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--dark-line);
+    display: grid;
+    gap: 0.2rem;
+    font-size: var(--fs-small);
+    color: var(--dark-muted);
+  }
+  .booking__phones a {
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.1rem;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    padding: 0.2rem 0;
+  }
+  .booking__main {
+    padding: 2.5rem 2.25rem 2.25rem;
+  }
+  .booking__title {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    padding-right: 3rem;
+  }
+  @media (max-width: 760px) {
+    .booking {
+      width: 100%;
+      max-height: 100dvh;
+      height: 100dvh;
+      border-radius: 0;
+      margin: 0;
+    }
+    .booking__panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .booking__aside {
+      order: 2;
+      padding: 2rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+    }
+    .booking__aside-title {
+      font-size: 1.25rem;
+    }
+    .booking__main {
+      padding: 1.5rem var(--gutter) 2rem;
+    }
+    .booking__title {
+      font-size: 1.5rem;
+      margin-top: 0.25rem;
+    }
+  }
+</style>

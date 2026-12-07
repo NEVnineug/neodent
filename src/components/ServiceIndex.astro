@@ -1,0 +1,200 @@
+---
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { categories, servicesByCategory, services } from '../data/services';
+---
+
+<div class="sidx" data-sidx>
+  <div class="sidx__list">
+    {
+      categories.map((cat) => (
+        <div class="sidx__group">
+          <p class="sidx__cat">
+            {cat.title}
+            <span>{cat.text}</span>
+          </p>
+          <ul role="list">
+            {servicesByCategory(cat.id).map((s) => (
+              <li>
+                <a href={`/${s.slug}`} class="sidx__row" data-sidx-key={s.slug}>
+                  <span class="sidx__name">{s.navTitle ?? s.title}</span>
+                  <span class="sidx__short">{s.short}</span>
+                  <Icon name="arrow" class="sidx__arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="sidx__preview" aria-hidden="true">
+    {
+      services.map((s, i) => (
+        <div class:list={['sidx__card', { 'is-active': i === 0 }]} data-sidx-card={s.slug}>
+          <div class="sidx__img facet-tl">
+            <Img src={s.image} alt="" sizes="(min-width: 1024px) 520px, 0px" widths={[520, 800, 1040]} aspect={4 / 3} />
+          </div>
+          <p class="sidx__ptitle">{s.title}</p>
+          <p class="sidx__ptext">{s.short}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sidx]').forEach((root) => {
+    const cards = root.querySelectorAll<HTMLElement>('[data-sidx-card]');
+    const activate = (key: string) =>
+      cards.forEach((c) => c.classList.toggle('is-active', c.dataset.sidxCard === key));
+    root.querySelectorAll<HTMLElement>('[data-sidx-key]').forEach((row) => {
+      const on = () => activate(row.dataset.sidxKey!);
+      row.addEventListener('mouseenter', on);
+      row.addEventListener('focus', on);
+    });
+  });
+</script>
+
+<style>
+  .sidx {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .sidx__group + .sidx__group {
+    margin-top: 2.75rem;
+  }
+  .sidx__cat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--fs-small);
+    color: var(--orange-ink);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .sidx__cat span {
+    font-family: var(--font-text);
+    font-weight: 400;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    text-align: right;
+  }
+  .sidx ul {
+    list-style: none;
+  }
+  .sidx__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) 24px;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition:
+      padding 0.35s var(--ease),
+      background-color 0.35s var(--ease);
+  }
+  .sidx__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    transition: color 0.25s;
+  }
+  .sidx__short {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .sidx__arrow {
+    width: 22px;
+    height: 22px;
+    color: var(--orange);
+    transition: transform 0.35s var(--ease);
+  }
+  .sidx__row:hover,
+  .sidx__row:focus-visible {
+    padding-inline: 1rem;
+    background: var(--paper);
+  }
+  .sidx__row:hover .sidx__name {
+    color: var(--orange-ink);
+  }
+  .sidx__row:hover .sidx__arrow {
+    transform: translateX(4px) rotate(-45deg);
+  }
+  .sidx__preview {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    display: grid;
+  }
+  .sidx__card {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.45s var(--ease);
+    pointer-events: none;
+  }
+  .sidx__card.is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .sidx__img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--graphite-100);
+  }
+  .sidx__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sidx__ptitle {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.25rem;
+  }
+  .sidx__ptext {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+  @media (max-width: 1023px) {
+    .sidx {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sidx__preview {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .sidx__row {
+      grid-template-columns: minmax(0, 1fr) 22px;
+      gap: 0.35rem 1rem;
+      padding: 1.1rem 0;
+    }
+    .sidx__short {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .sidx__arrow {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .sidx__cat span {
+      display: none;
+    }
+  }
+</style>

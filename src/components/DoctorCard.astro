@@ -1,0 +1,122 @@
+---
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { type Doctor, yearsWord } from '../data/doctors';
+
+interface Props {
+  doctor: Doctor;
+  index?: number;
+}
+const { doctor, index = 0 } = Astro.props;
+---
+
+<article class="dcard" data-reveal style={`--d:${index}`}>
+  <a href={`/doctors#${doctor.id}`} class="dcard__media" aria-label={`${doctor.name} — детальніше`}>
+    <Img src={doctor.photo} alt={`${doctor.name}, ${doctor.role.toLowerCase()}`} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw" widths={[360, 560, 600]} />
+    <span class="dcard__exp"><strong>{doctor.experience}</strong> {yearsWord(doctor.experience)} досвіду</span>
+  </a>
+  <div class="dcard__body">
+    {doctor.badge && <p class="dcard__badge">{doctor.badge}</p>}
+    <h3 class="dcard__name"><a href={`/doctors#${doctor.id}`}>{doctor.name}</a></h3>
+    <p class="dcard__role">{doctor.role}</p>
+    <button type="button" class="dcard__book" data-book data-book-doctor={doctor.name}>
+      Записатися до лікаря <Icon name="arrow" />
+    </button>
+  </div>
+</article>
+
+<style>
+  .dcard {
+    display: flex;
+    flex-direction: column;
+  }
+  .dcard__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: #d6d9dd;
+  }
+  .dcard__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .dcard__media:hover :global(img) {
+    transform: scale(1.035);
+  }
+  .dcard__exp {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--r);
+    background: rgba(31, 31, 31, 0.86);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: var(--fs-xs);
+  }
+  .dcard__exp strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 650;
+    color: var(--orange-on-dark);
+  }
+  .dcard__body {
+    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+  .dcard__badge {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--orange-ink);
+  }
+  .dcard__name {
+    font-size: 1.25rem;
+  }
+  .dcard__name a {
+    text-decoration: none;
+  }
+  .dcard__name a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .dcard__role {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+  .dcard__book {
+    margin-top: auto;
+    padding-top: 1rem;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    padding-inline: 0;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .dcard__book .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--orange);
+    transition: transform 0.3s var(--ease);
+  }
+  .dcard__book:hover .icon {
+    transform: translateX(4px);
+  }
+</style>
