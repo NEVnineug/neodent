@@ -1,26 +1,29 @@
 ---
 import Img from './Img.astro';
 import Icon from './Icon.astro';
-import { type Doctor, yearsWord } from '../data/doctors';
+import type { Doctor } from '../data/doctors';
+import { yearsWord } from '../data/l10n';
+import { useI18n } from '../i18n';
 
 interface Props {
   doctor: Doctor;
   index?: number;
 }
 const { doctor, index = 0 } = Astro.props;
+const { lang, t, l } = useI18n(Astro.url);
 ---
 
 <article class="dcard" data-reveal style={`--d:${index}`}>
-  <a href={`/doctors#${doctor.id}`} class="dcard__media" aria-label={`${doctor.name} — детальніше`}>
+  <a href={l(`/doctors#${doctor.id}`)} class="dcard__media" aria-label={`${doctor.name} — ${t.moreAria}`}>
     <Img src={doctor.photo} alt={`${doctor.name}, ${doctor.role.toLowerCase()}`} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw" widths={[360, 560, 600]} />
-    <span class="dcard__exp"><strong>{doctor.experience}</strong> {yearsWord(doctor.experience)} досвіду</span>
+    <span class="dcard__exp"><strong>{doctor.experience}</strong> {yearsWord(lang, doctor.experience)} {t.experience}</span>
   </a>
   <div class="dcard__body">
     {doctor.badge && <p class="dcard__badge">{doctor.badge}</p>}
-    <h3 class="dcard__name"><a href={`/doctors#${doctor.id}`}>{doctor.name}</a></h3>
+    <h3 class="dcard__name"><a href={l(`/doctors#${doctor.id}`)}>{doctor.name}</a></h3>
     <p class="dcard__role">{doctor.role}</p>
     <button type="button" class="dcard__book" data-book data-book-doctor={doctor.name}>
-      Записатися до лікаря <Icon name="arrow" />
+      {t.bookDoctor} <Icon name="arrow" />
     </button>
   </div>
 </article>

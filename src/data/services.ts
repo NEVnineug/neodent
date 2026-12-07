@@ -419,5 +419,6 @@ export const services: Service[] = [
   },
 ];
 
-export const getService = (slug: string) => services.find((s) => s.slug === slug);
-export const servicesByCategory = (id: CategoryId) => services.filter((s) => s.category === id);
+/** Text fields that differ between language versions. */
+export type ServiceText = Omit<Service, 'slug' | 'category' | 'image' | 'doctors'>;
+

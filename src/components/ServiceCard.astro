@@ -2,6 +2,7 @@
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 import type { Service } from '../data/services';
+import { useI18n } from '../i18n';
 
 interface Props {
   service: Service;
@@ -9,16 +10,17 @@ interface Props {
   compact?: boolean;
 }
 const { service, index = 0, compact = false } = Astro.props;
+const { t, l } = useI18n(Astro.url);
 ---
 
-<a href={`/${service.slug}`} class:list={['scard', { 'scard--compact': compact }]} data-reveal style={`--d:${index % 4}`}>
+<a href={l(`/${service.slug}`)} class:list={['scard', { 'scard--compact': compact }]} data-reveal style={`--d:${index % 4}`}>
   <div class="scard__img">
     <Img src={service.image} alt="" sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw" widths={[380, 560, 760]} aspect={4 / 3} />
   </div>
   <div class="scard__body">
     <h3 class="scard__title">{service.title}</h3>
     {!compact && <p class="scard__text">{service.short}</p>}
-    <span class="scard__more">Детальніше <Icon name="arrow" /></span>
+    <span class="scard__more">{t.more} <Icon name="arrow" /></span>
   </div>
 </a>
 

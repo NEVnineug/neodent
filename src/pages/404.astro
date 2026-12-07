@@ -20,6 +20,7 @@ import { site } from '../data/site';
       <ul class="nf__links" role="list">
         {services.map((s) => <li><a href={`/${s.slug}`}>{s.navTitle ?? s.title}</a></li>)}
       </ul>
+      <p class="nf__ru" lang="ru">Страница не найдена. <a href="/ru">Перейти на главную русской версии</a></p>
     </div>
   </section>
 </Base>
@@ -74,5 +75,13 @@ import { site } from '../data/site';
   }
   .nf__links a:hover {
     border-color: var(--orange);
+  }
+  .nf__ru {
+    margin-top: 2rem;
+    color: var(--dark-muted);
+    font-size: var(--fs-small);
+  }
+  .nf__ru a {
+    color: #fff;
   }
 </style>

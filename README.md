@@ -17,8 +17,18 @@ npm run preview  # перегляд зібраної версії
 - `src/data/` — факти клініки: `site.ts` (контакти, графік, меню), `services.ts` (10 послуг), `doctors.ts`, `reviews.ts`.
 - `src/components/` — компоненти дизайн-системи (Header, Footer, BookingForm, Gallery, CtaBand тощо).
 - `src/styles/global.css` — токени (кольори бренду, типографіка, відступи), кнопки, поля форм.
-- `src/pages/` — сторінки; URL збігаються з оригінальними (`/implantacija`, `/doctors`, `/contact` …).
+- `src/views/` — сторінки; маршрути в `src/pages/` (та `src/pages/ru/`) збігаються з оригінальними URL (`/implantacija`, `/ru/doctors`, `/contact` …).
 - `src/assets/` — зображення (оптимізуються під час збірки в AVIF/WebP).
+
+## Мовні версії
+
+Як і на оригінальному сайті, є українська (основна, без префікса) та російська (`/ru/...`) версії.
+
+- `src/i18n/index.ts` — визначення мови за URL, побудова посилань (`lp('ru', '/contact')` → `/ru/contact`), спільні рядки інтерфейсу.
+- `src/data/l10n.ts` — доступ до даних потрібною мовою; російські тексти послуг і лікарів — у `services.ru.ts` та `doctors.ru.ts`.
+- `src/views/` — шаблони сторінок; `src/pages/*.astro` і `src/pages/ru/*.astro` лише підключають їх.
+- Тексти, що належать одній сторінці, лежать у самому шаблоні в об’єкті `T = { uk: {...}, ru: {...} }`.
+- Відгуки показуються мовою оригіналу в обох версіях. Листи клініці з форм — українською.
 
 ## Форми
 
@@ -34,5 +44,5 @@ Google Tag Manager (`GTM-N3WQCQH`) підключається лише на до
 ## Деплой
 
 Збірка використовує `build.format: 'file'`: сторінки генеруються як `implantacija.html` тощо.
-На сервері потрібно віддавати `/implantacija` → `implantacija.html` (у Nginx: `try_files $uri $uri.html $uri/ =404;`;
+На сервері потрібно віддавати `/implantacija` → `implantacija.html`, `/ru` → `ru.html`, `/ru/contact` → `ru/contact.html` (у Nginx: `try_files $uri $uri.html $uri/ =404;`;
 Netlify, Vercel і Cloudflare Pages роблять це автоматично). `404.html` — сторінка помилки.

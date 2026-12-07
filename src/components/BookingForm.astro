@@ -1,8 +1,11 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../data/site';
-import { services } from '../data/services';
-import { doctors } from '../data/doctors';
+import { useI18n } from '../i18n';
+import { getSite, getServices, getDoctors } from '../data/l10n';
+const { lang, t } = useI18n(Astro.url);
+const site = getSite(lang);
+const services = getServices(lang);
+const doctors = getDoctors(lang);
 
 interface Props {
   id: string;
@@ -23,11 +26,11 @@ const { id, compact = false, dark = false, service } = Astro.props;
 >
   <div class="bform__grid">
     <div class="field">
-      <label for={`${id}-name`}>Ваше ім’я</label>
-      <input class="input" id={`${id}-name`} name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" maxlength="80" />
+      <label for={`${id}-name`}>{t.formName}</label>
+      <input class="input" id={`${id}-name`} name="name" type="text" autocomplete="name" placeholder={t.formNamePh} maxlength="80" />
     </div>
     <div class="field">
-      <label for={`${id}-phone`}>Телефон <span class="req" aria-hidden="true">*</span></label>
+      <label for={`${id}-phone`}>{t.formPhone} <span class="req" aria-hidden="true">*</span></label>
       <input
         class="input"
         id={`${id}-phone`}
@@ -43,24 +46,24 @@ const { id, compact = false, dark = false, service } = Astro.props;
       <p class="field-error" id={`${id}-phone-err`} aria-live="polite"></p>
     </div>
     <div class="field bform__full">
-      <label for={`${id}-service`}>Напрям</label>
+      <label for={`${id}-service`}>{t.formService}</label>
       <select class="input" id={`${id}-service`} name="service" data-service-select>
-        <option value="">Комплексний огляд</option>
+        <option value="">{t.formCheckup}</option>
         {services.map((s) => <option value={s.title} selected={s.slug === service}>{s.title}</option>)}
       </select>
     </div>
     <div class="field bform__full">
-      <label for={`${id}-doctor`}>Лікар</label>
+      <label for={`${id}-doctor`}>{t.formDoctor}</label>
       <select class="input" id={`${id}-doctor`} name="doctor" data-doctor-select>
-        <option value="">Будь-який лікар</option>
+        <option value="">{t.formAnyDoctor}</option>
         {doctors.map((d) => <option value={d.name}>{d.name}</option>)}
       </select>
     </div>
     {
       !compact && (
         <div class="field bform__full">
-          <label for={`${id}-msg`}>Коментар</label>
-          <textarea class="input" id={`${id}-msg`} name="message" rows="3" maxlength="1000" placeholder="Що вас турбує або зручний час для дзвінка" />
+          <label for={`${id}-msg`}>{t.formComment}</label>
+          <textarea class="input" id={`${id}-msg`} name="message" rows="3" maxlength="1000" placeholder={t.formCommentPh} />
         </div>
       )
     }
@@ -68,9 +71,9 @@ const { id, compact = false, dark = false, service } = Astro.props;
   <input type="text" name="website" class="bform__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <div class="bform__submit">
     <button type="submit" class="btn btn--primary btn--block">
-      Записатися <Icon name="arrow" class="icon--arrow" />
+      {t.book} <Icon name="arrow" class="icon--arrow" />
     </button>
-    <p class="form-note">Ми передзвонимо, щоб підтвердити час візиту.</p>
+    <p class="form-note">{t.formNote}</p>
   </div>
   <p class="form-status" role="status" aria-live="polite" data-form-status></p>
 </form>

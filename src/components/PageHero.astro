@@ -2,6 +2,7 @@
 import Img from './Img.astro';
 import Facets from './Facets.astro';
 import type { ImageMetadata } from 'astro';
+import { useI18n } from '../i18n';
 
 interface Crumb {
   label: string;
@@ -17,14 +18,15 @@ interface Props {
   imagePosition?: string;
 }
 const { title, label, lead, crumbs = [], image, imageAlt = '', imagePosition } = Astro.props;
-const trail: Crumb[] = [{ label: 'Головна', href: '/' }, ...crumbs];
+const { t, l } = useI18n(Astro.url);
+const trail: Crumb[] = [{ label: t.home, href: l('/') }, ...crumbs];
 ---
 
 <section class:list={['phero', { 'phero--media': image }]}>
   <Facets class="phero__facets" />
   <div class="container phero__inner">
     <div class="phero__text">
-      <nav aria-label="Навігаційний ланцюжок" class="crumbs">
+      <nav aria-label={t.crumbs} class="crumbs">
         <ol role="list">
           {
             trail.map((c, i) => (

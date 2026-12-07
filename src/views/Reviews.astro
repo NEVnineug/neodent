@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { useI18n, plural } from '../i18n';
+import { getSite } from '../data/l10n';
+import { reviews } from '../data/reviews';
+
+const { lang, t, l } = useI18n(Astro.url);
+const site = getSite(lang);
+const n = reviews.length;
+const T = {
+  uk: {
+    title: 'Відгуки пацієнтів про стоматологію NeoDent',
+    description: `${n} ${plural(n, ['відгук', 'відгуки', 'відгуків'])} пацієнтів про лікарів і клініку NeoDent у Кривому Розі. Поділіться власними враженнями.`,
+    h1: 'Відгуки пацієнтів',
+    lead: (y: string) => `${n} ${plural(n, ['відгук', 'відгуки', 'відгуків'])}, які пацієнти залишили на нашому сайті з ${y} року. Дякуємо кожному за довіру!`,
+    leave: 'Залишити відгук',
+    leaveText: 'Розкажіть, як пройшов ваш візит. Нам важлива кожна думка.',
+    name: 'Ім’я',
+    email: 'Пошта',
+    review: 'Відгук',
+    send: 'Надіслати відгук',
+    cta: 'Переконайтеся самі',
+  },
+  ru: {
+    title: 'Отзывы пациентов о стоматологии NeoDent',
+    description: `${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])} пациентов о врачах и клинике NeoDent в Кривом Роге. Поделитесь собственными впечатлениями.`,
+    h1: 'Отзывы пациентов',
+    lead: (y: string) => `${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}, которые пациенты оставили на нашем сайте с ${y} года. Спасибо каждому за доверие!`,
+    leave: 'Оставить отзыв',
+    leaveText: 'Расскажите, как прошёл ваш визит. Нам важно каждое мнение.',
+    name: 'Имя',
+    email: 'Почта',
+    review: 'Отзыв',
+    send: 'Отправить отзыв',
+    cta: 'Убедитесь сами',
+  },
+}[lang];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: site.url + l('/') },
+      { '@type': 'ListItem', position: 2, name: t.reviews, item: site.url + l('/reviews') },
+    ],
+  },
+];
+const firstYear = reviews[reviews.length - 1].date.slice(0, 4);
+---
+
+<Base
+  title={T.title}
+  description={T.description}
+  jsonLd={ld}
+>
+  <PageHero
+    title={T.h1}
+    label={t.reviews}
+    lead={T.lead(firstYear)}
+    crumbs={[{ label: t.reviews }]}
+  >
+    <Fragment slot="actions">
+      <a href="#leave-review" class="btn btn--primary">{T.leave} <Icon name="arrow" class="icon--arrow" /></a>
+      <button type="button" class="btn btn--ghost-light" data-book>{t.bookCheckup}</button>
+    </Fragment>
+  </PageHero>
+
+  <section class="section">
+    <div class="container rv">
+      <div class="rv__list">
+        {
+          reviews.map((r) => (
+            <div class="rv__item" data-reveal>
+              <ReviewCard review={r} />
+            </div>
+          ))
+        }
+      </div>
+      <aside class="rv__side" id="leave-review" aria-labelledby="leave-title">
+        <div class="rv__card">
+          <h2 class="h3" id="leave-title">{T.leave}</h2>
+          <p class="muted small">{T.leaveText}</p>
+          <form class="rv__form" data-form="review" data-endpoint={site.formEndpoint} data-email={site.formEmail} novalidate>
+            <div class="field">
+              <label for="rv-name">{T.name} <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="rv-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="rv-name-err" />
+              <p class="field-error" id="rv-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="rv-email">{T.email}</label>
+              <input class="input" id="rv-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="rv-email-err" />
+              <p class="field-error" id="rv-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="rv-msg">{T.review} <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="input" id="rv-msg" name="message" rows="5" required maxlength="2000" aria-describedby="rv-msg-err"></textarea>
+              <p class="field-error" id="rv-msg-err" aria-live="polite"></p>
+            </div>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn btn--dark btn--block">{T.send}</button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand id="reviews-cta" title={T.cta} />
+</Base>
+
+<style>
+  .rv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 3rem;
+    align-items: start;
+  }
+  .rv__list {
+    columns: 2;
+    column-gap: 1.25rem;
+  }
+  .rv__item {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+  .rv__side {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+  .rv__card {
+    padding: 2rem;
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    display: grid;
+    gap: 0.75rem;
+  }
+  .rv__form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  @media (max-width: 1100px) {
+    .rv {
+      grid-template-columns: minmax(0, 1fr) 340px;
+    }
+    .rv__list {
+      columns: 1;
+    }
+  }
+  @media (max-width: 860px) {
+    .rv {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rv__list {
+      columns: 2;
+    }
+    .rv__side {
+      position: static;
+    }
+  }
+  @media (max-width: 600px) {
+    .rv__list {
+      columns: 1;
+    }
+  }
+</style>

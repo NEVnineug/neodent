@@ -1,7 +1,11 @@
 ---
 import Img from './Img.astro';
 import Icon from './Icon.astro';
-import { categories, servicesByCategory, services } from '../data/services';
+import { useI18n } from '../i18n';
+import { getCategories, getServices, servicesByCategory } from '../data/l10n';
+const { lang, l } = useI18n(Astro.url);
+const categories = getCategories(lang);
+const services = getServices(lang);
 ---
 
 <div class="sidx" data-sidx>
@@ -14,9 +18,9 @@ import { categories, servicesByCategory, services } from '../data/services';
             <span>{cat.text}</span>
           </p>
           <ul role="list">
-            {servicesByCategory(cat.id).map((s) => (
+            {servicesByCategory(lang, cat.id).map((s) => (
               <li>
-                <a href={`/${s.slug}`} class="sidx__row" data-sidx-key={s.slug}>
+                <a href={l(`/${s.slug}`)} class="sidx__row" data-sidx-key={s.slug}>
                   <span class="sidx__name">{s.navTitle ?? s.title}</span>
                   <span class="sidx__short">{s.short}</span>
                   <Icon name="arrow" class="sidx__arrow" />

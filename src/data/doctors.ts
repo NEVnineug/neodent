@@ -73,12 +73,5 @@ export const doctors: Doctor[] = [
   },
 ];
 
-export const getDoctor = (id: string) => doctors.find((d) => d.id === id);
-
-export const yearsWord = (n: number) => {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return 'рік';
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'роки';
-  return 'років';
-};
+/** Text fields that differ between language versions. */
+export type DoctorText = Pick<Doctor, 'name' | 'shortName' | 'badge' | 'role' | 'roles' | 'education' | 'specialization'>;

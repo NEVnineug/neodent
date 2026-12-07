@@ -5,7 +5,8 @@ import Footer from '../components/Footer.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import MobileBar from '../components/MobileBar.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { site } from '../data/site';
+import { getSite } from '../data/l10n';
+import { useI18n, lp, basePath, htmlLang, ogLocale, langs } from '../i18n';
 import ogDefault from '../assets/img/hero.jpg';
 import { getImage } from 'astro:assets';
 
@@ -22,7 +23,11 @@ interface Props {
 }
 
 const { title, description, ogImage, headerTone = 'dark', noindex = false, jsonLd = [], pageService } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/', site.url).href;
+const { lang, t } = useI18n(Astro.url);
+const site = getSite(lang);
+const base = basePath(Astro.url);
+const canonical = new URL(lp(lang, base), site.url).href;
+const alternates = langs.map((code) => ({ code, href: new URL(lp(code, base), site.url).href }));
 const fullTitle = title.includes('NeoDent') ? title : `${title} | NeoDent`;
 const og = await getImage({ src: ogImage ?? ogDefault, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
 const ogUrl = new URL(og.src, site.url).href;
@@ -31,12 +36,12 @@ const clinicLd = {
   '@context': 'https://schema.org',
   '@type': 'Dentist',
   '@id': `${site.url}/#clinic`,
-  name: 'NeoDent — стоматологічна клініка',
+  name: lang === 'ru' ? 'NeoDent — стоматологическая клиника' : 'NeoDent — стоматологічна клініка',
   alternateName: 'НеоДент',
-  url: site.url,
+  url: new URL(lp(lang, '/'), site.url).href,
   image: ogUrl,
   logo: `${site.url}/apple-touch-icon.png`,
-  description: `${site.positioning} у Кривому Розі. Діагностика та лікування зубів для всієї родини.`,
+  description: `${site.positioning}. ${t.footerAbout}`,
   telephone: site.phones.map((p) => p.href.replace('tel:', '')),
   email: site.emails[0],
   address: {
@@ -61,20 +66,22 @@ const ld = [clinicLd, ...jsonLd];
 ---
 
 <!doctype html>
-<html lang="uk">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#2b2b2b" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:site_name" content="NeoDent" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -88,7 +95,7 @@ const ld = [clinicLd, ...jsonLd];
     <slot name="head" />
   </head>
   <body data-header-tone={headerTone} data-gtm={site.gtmId} data-page-service={pageService}>
-    <a class="skip-link" href="#main">Перейти до змісту</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <Header tone={headerTone} />
     <main id="main" tabindex="-1">
       <slot />

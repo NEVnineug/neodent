@@ -1,8 +1,11 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site } from '../data/site';
-import { services } from '../data/services';
+import { useI18n } from '../i18n';
+import { getSite, getServices } from '../data/l10n';
+const { lang, t, l } = useI18n(Astro.url);
+const site = getSite(lang);
+const services = getServices(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -10,33 +13,33 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a href="/" class="footer__logo" aria-label="NeoDent — на головну"><Logo /></a>
+        <a href={l('/')} class="footer__logo" aria-label={t.toHome}><Logo /></a>
         <p class="footer__about">
-          {site.positioning}. Діагностика та лікування зубів для всієї родини в Кривому Розі.
+          {site.positioning}. {t.footerAbout}
         </p>
         <p class="footer__gen"><Icon name="bolt" /> {site.generator}</p>
       </div>
 
-      <nav class="footer__col" aria-label="Послуги">
-        <p class="footer__title">Послуги</p>
+      <nav class="footer__col" aria-label={t.services}>
+        <p class="footer__title">{t.services}</p>
         <ul role="list" class="footer__links footer__links--2col">
-          {services.map((s) => <li><a href={`/${s.slug}`}>{s.navTitle ?? s.title}</a></li>)}
+          {services.map((s) => <li><a href={l(`/${s.slug}`)}>{s.navTitle ?? s.title}</a></li>)}
         </ul>
       </nav>
 
-      <nav class="footer__col" aria-label="Клініка">
-        <p class="footer__title">Клініка</p>
+      <nav class="footer__col" aria-label={t.clinic}>
+        <p class="footer__title">{t.clinic}</p>
         <ul role="list" class="footer__links">
-          <li><a href="/doctors">Наші лікарі</a></li>
-          <li><a href="/about-us">Про клініку</a></li>
-          <li><a href="/about-us#certificates">Сертифікати</a></li>
-          <li><a href="/reviews">Відгуки</a></li>
-          <li><a href="/contact">Контакти</a></li>
+          <li><a href={l('/doctors')}>{t.ourDoctors}</a></li>
+          <li><a href={l('/about-us')}>{t.aboutClinic}</a></li>
+          <li><a href={l('/about-us#certificates')}>{t.certificates}</a></li>
+          <li><a href={l('/reviews')}>{t.reviews}</a></li>
+          <li><a href={l('/contact')}>{t.contacts}</a></li>
         </ul>
       </nav>
 
       <div class="footer__col">
-        <p class="footer__title">Контакти</p>
+        <p class="footer__title">{t.contacts}</p>
         <address class="footer__contacts">
           <a href={site.address.mapUrl} target="_blank" rel="noopener">
             <Icon name="pin" />
@@ -64,8 +67,8 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__bottom">
-      <p>© {year} NeoDent Dental Center. Усі права захищені.</p>
-      <a href="#main" class="footer__top">Нагору <Icon name="arrow" /></a>
+      <p>© {year} NeoDent Dental Center. {t.rights}</p>
+      <a href="#main" class="footer__top">{t.toTop} <Icon name="arrow" /></a>
     </div>
   </div>
 </footer>

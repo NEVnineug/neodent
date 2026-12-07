@@ -1,0 +1,377 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { useI18n } from '../i18n';
+import { getSite, getServices, getDoctors } from '../data/l10n';
+import work5 from '../assets/clinic/work5.jpg';
+import work8 from '../assets/clinic/work8.jpg';
+import work9 from '../assets/clinic/work9.jpg';
+import work10 from '../assets/clinic/work10.jpg';
+import work11 from '../assets/clinic/work11.jpg';
+import work12 from '../assets/clinic/work12.jpg';
+import work14 from '../assets/clinic/work14.jpg';
+import work15 from '../assets/clinic/work15.jpg';
+import work16 from '../assets/clinic/work16.jpg';
+import cert1 from '../assets/certs/cert1.jpg';
+import cert2 from '../assets/certs/cert2.jpg';
+import cert3 from '../assets/certs/cert3.jpg';
+import cert4 from '../assets/certs/cert4.jpg';
+import cert5 from '../assets/certs/cert5.jpg';
+import cert6 from '../assets/certs/cert6.jpg';
+
+const { lang, t, l } = useI18n(Astro.url);
+const site = getSite(lang);
+const services = getServices(lang);
+const doctors = getDoctors(lang);
+
+const T = {
+  uk: {
+    photos: [
+      'Лікарка NeoDent оглядає пацієнтку',
+      'Дентальний мікроскоп у кабінеті клініки',
+      'Пацієнтка оцінює результат лікування у дзеркалі',
+      'Лікар і маленька пацієнтка після прийому',
+      'Лікування в сучасному стоматологічному кріслі',
+      'Лікар розмовляє з пацієнткою перед процедурою',
+      'Лікарка NeoDent за роботою',
+      'Кабінет із дентальним мікроскопом',
+      'Лампа для відбілювання Magic Smile',
+    ],
+    certs: [
+      'Сертифікат: базовий курс навчання з дентальної імплантології, Бороденко Віктор',
+      'Сертифікат: цифровий протокол тотальної реабілітації, Попело Любов Федорівна',
+      'Сертифікат учасника тренінгу з препарування під вініри',
+      'Сертифікат курсу «Оклюзія або цільна кераміка»',
+      'Сертифікат учасника: аспекти сучасної ендодонтії, Попело Любов',
+      'Сертифікат про підвищення кваліфікації лікаря-стоматолога',
+    ],
+    principles: [
+      ['Огляд на професійному обладнанні', 'Запрошуємо кожного пацієнта на комплексний огляд порожнини рота — так лікар бачить повну картину й складає точний план.'],
+      ['Команда та лабораторія разом', 'Робота клініки й зуботехнічної лабораторії відбувається в тісній співпраці хірурга, терапевта, ортопеда та зубного техніка.'],
+      ['Технології світового рівня', 'Дентальний мікроскоп, контроль стабільності імплантатів Penguin RFA, LED-відбілювання Magic Smile, Air Flow.'],
+      ['Комфорт і безпека', 'Безболісне лікування, сертифіковані протоколи стерилізації, ігровий підхід до маленьких пацієнтів.'],
+    ],
+    title: 'Про клініку NeoDent — стоматологія для всієї родини',
+    description:
+      'NeoDent — клініка естетичної стоматології та дентальної імплантації в Кривому Розі: сучасне обладнання, досвідчені лікарі, сертифікати, фото клініки.',
+    h1: 'Клініка, до якої не страшно йти',
+    lead: `${site.positioning} у Кривому Розі. Діагностика та лікування зубів для всієї родини — від першого візиту малюка до імплантації.`,
+    heroAlt: 'Лікар NeoDent спілкується з пацієнткою перед процедурою',
+    whyLabel: 'Чому NeoDent',
+    whyTitle: 'Здоров’я пацієнта —найвища цінність у нашій роботі',
+    story: [
+      'Стоматологія NeoDent — клініка для діагностики та лікування зубів усієї родини в Кривому Розі. Клініка має позитивні відгуки й заслужено вважається престижною: ми володіємо сучасними технологіями лікування та надаємо лише якісні й професійні послуги.',
+      'Новітнє обладнання, високоточні digital-технології та найкращі досягнення сучасної світової медицини дозволили створити новий рівень безболісності, безпеки й комфорту для пацієнтів.',
+    ],
+    kpiServices: 'напрямів стоматології в одній клініці',
+    kpiYears: 'років досвіду головного лікаря',
+    kpiDaily: 'приймаємо щодня з 09:00 до 19:00',
+    kpiGen: 'працюємо на генераторі',
+    howLabel: 'Як ми працюємо',
+    howTitle: 'Підхід, що поєднує точність і турботу',
+    photoLabel: 'Фото',
+    photoTitle: 'Наша клініка',
+    photoLead: 'Справжні фото кабінетів, обладнання, лікарів і пацієнтів NeoDent.',
+    certTitle: 'Лікарі, які постійно навчаються',
+    certLead: 'Сертифікати курсів і тренінгів лікарів клініки з імплантології, ендодонтії, протезування та пародонтології.',
+    teamLabel: 'Лікарі',
+    teamTitle: 'Познайомтеся з командою',
+    allDoctors: 'Усі лікарі',
+  },
+  ru: {
+    photos: [
+      'Врач NeoDent осматривает пациентку',
+      'Дентальный микроскоп в кабинете клиники',
+      'Пациентка оценивает результат лечения в зеркале',
+      'Врач и маленькая пациентка после приёма',
+      'Лечение в современном стоматологическом кресле',
+      'Врач беседует с пациенткой перед процедурой',
+      'Врач NeoDent за работой',
+      'Кабинет с дентальным микроскопом',
+      'Лампа для отбеливания Magic Smile',
+    ],
+    certs: [
+      'Сертификат: базовый курс обучения по дентальной имплантологии, Бороденко Виктор',
+      'Сертификат: цифровой протокол тотальной реабилитации, Попело Любовь Федоровна',
+      'Сертификат участника тренинга по препарированию под виниры',
+      'Сертификат курса «Окклюзия или цельная керамика»',
+      'Сертификат участника: аспекты современной эндодонтии, Попело Любовь',
+      'Сертификат о повышении квалификации врача-стоматолога',
+    ],
+    principles: [
+      ['Осмотр на профессиональном оборудовании', 'Приглашаем каждого пациента на комплексный осмотр полости рта — так врач видит полную картину и составляет точный план.'],
+      ['Команда и лаборатория вместе', 'Работа клиники и зуботехнической лаборатории происходит в тесном сотрудничестве хирурга, терапевта, ортопеда и зубного техника.'],
+      ['Технологии мирового уровня', 'Дентальный микроскоп, контроль стабильности имплантатов Penguin RFA, LED-отбеливание Magic Smile, Air Flow.'],
+      ['Комфорт и безопасность', 'Безболезненное лечение, сертифицированные протоколы стерилизации, игровой подход к маленьким пациентам.'],
+    ],
+    title: 'О клинике NeoDent — стоматология для всей семьи',
+    description:
+      'NeoDent — клиника эстетической стоматологии и дентальной имплантации в Кривом Роге: современное оборудование, опытные врачи, сертификаты, фото клиники.',
+    h1: 'Клиника, в которую не страшно идти',
+    lead: `${site.positioning} в Кривом Роге. Диагностика и лечение зубов для всей семьи — от первого визита малыша до имплантации.`,
+    heroAlt: 'Врач NeoDent беседует с пациенткой перед процедурой',
+    whyLabel: 'Почему NeoDent',
+    whyTitle: 'Здоровье пациента —высшая ценность в нашей работе',
+    story: [
+      'Стоматология NeoDent — клиника для диагностики и лечения зубов всей семьи в Кривом Роге. Клиника имеет положительные отзывы и вполне заслуженно считается престижной: мы владеем современными технологиями лечения и оказываем только качественные и профессиональные услуги.',
+      'Новейшее оборудование, высокоточные digital-технологии и лучшие достижения современной мировой медицины позволили создать новый уровень безболезненности, безопасности и комфорта для пациентов.',
+    ],
+    kpiServices: 'направлений стоматологии в одной клинике',
+    kpiYears: 'лет опыта главного врача',
+    kpiDaily: 'принимаем ежедневно с 09:00 до 19:00',
+    kpiGen: 'работаем на генераторе',
+    howLabel: 'Как мы работаем',
+    howTitle: 'Подход, сочетающий точность и заботу',
+    photoLabel: 'Фото',
+    photoTitle: 'Наша клиника',
+    photoLead: 'Настоящие фото кабинетов, оборудования, врачей и пациентов NeoDent.',
+    certTitle: 'Врачи, которые постоянно учатся',
+    certLead: 'Сертификаты курсов и тренингов врачей клиники по имплантологии, эндодонтии, протезированию и пародонтологии.',
+    teamLabel: 'Врачи',
+    teamTitle: 'Познакомьтесь с командой',
+    allDoctors: 'Все врачи',
+  },
+}[lang];
+
+const photos = [work10, work14, work5, work8, work11, work9, work12, work15, work16].map((src, i) => ({ src, alt: T.photos[i] }));
+const certs = [cert1, cert2, cert3, cert4, cert5, cert6].map((src, i) => ({ src, alt: T.certs[i] }));
+const icons = ['zoom', 'team', 'microscope', 'shield'] as const;
+const principles = T.principles.map(([title, text], i) => ({ icon: icons[i], title, text }));
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: site.url + l('/') },
+      { '@type': 'ListItem', position: 2, name: t.aboutClinic, item: site.url + l('/about-us') },
+    ],
+  },
+];
+---
+
+<Base
+  title={T.title}
+  description={T.description}
+  ogImage={work10}
+  jsonLd={ld}
+>
+  <PageHero
+    title={T.h1}
+    label={t.aboutClinic}
+    lead={T.lead}
+    crumbs={[{ label: t.aboutClinic }]}
+    image={work9}
+    imageAlt={T.heroAlt}
+  >
+    <Fragment slot="actions">
+      <button type="button" class="btn btn--primary" data-book>{t.bookCheckup} <Icon name="arrow" class="icon--arrow" /></button>
+      <a href="#certificates" class="btn btn--ghost-light">{t.certificates}</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section story" aria-labelledby="story-title">
+    <div class="container story__grid">
+      <div data-reveal>
+        <p class="label">{T.whyLabel}</p>
+        <h2 class="h2" id="story-title">{T.whyTitle}</h2>
+      </div>
+      <div class="prose story__text" data-reveal style="--d:1">
+        {T.story.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <div class="container">
+      <ul class="kpis" role="list">
+        <li data-reveal><strong>{services.length}</strong><span>{T.kpiServices}</span></li>
+        <li data-reveal style="--d:1"><strong>40</strong><span>{T.kpiYears}</span></li>
+        <li data-reveal style="--d:2"><strong>7/7</strong><span>{T.kpiDaily}</span></li>
+        <li data-reveal style="--d:3"><strong><Icon name="bolt" /></strong><span>{T.kpiGen}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="label">{T.howLabel}</p>
+        <h2 class="h2" id="how-title">{T.howTitle}</h2>
+      </div>
+      <ul class="prins" role="list">
+        {
+          principles.map((p, i) => (
+            <li class="prin" data-reveal style={`--d:${i}`}>
+              <Icon name={p.icon} class="prin__icon" />
+              <h3 class="prin__title">{p.title}</h3>
+              <p class="prin__text">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="photos-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">{T.photoLabel}</p>
+          <h2 class="h2" id="photos-title">{T.photoTitle}</h2>
+        </div>
+        <p class="lead" data-reveal>{T.photoLead}</p>
+      </div>
+      <Gallery items={photos} group="about" />
+    </div>
+  </section>
+
+  <section class="section section--paper" id="certificates" aria-labelledby="cert-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">{t.certificates}</p>
+          <h2 class="h2" id="cert-title">{T.certTitle}</h2>
+        </div>
+        <p class="lead" data-reveal>{T.certLead}</p>
+      </div>
+      <Gallery items={certs} group="certs" layout="docs" sizes="(min-width: 1024px) 300px, 45vw" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="label">{T.teamLabel}</p>
+          <h2 class="h2" id="team-title">{T.teamTitle}</h2>
+        </div>
+        <a href={l('/doctors')} class="link-arrow team-all" data-reveal>{T.allDoctors} <Icon name="arrow" /></a>
+      </div>
+      <div class="team">
+        {doctors.map((d, i) => <DoctorCard doctor={d} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand id="about-cta" />
+</Base>
+
+<style>
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .story__text {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+  }
+  .kpis {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    border-top: 1px solid var(--ink);
+  }
+  .kpis li {
+    padding: 1.75rem 1.5rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .kpis li + li {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .kpis strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--orange-ink);
+    min-height: 1em;
+  }
+  .kpis strong :global(.icon) {
+    width: 0.9em;
+    height: 0.9em;
+    fill: var(--orange);
+    color: var(--orange);
+  }
+  .kpis span {
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+  }
+  .prins {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .prin {
+    background: #fff;
+    border-radius: var(--r-lg);
+    padding: 1.75rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .prin :global(.prin__icon) {
+    width: 30px;
+    height: 30px;
+    color: var(--orange-ink);
+    margin-bottom: 1.5rem;
+  }
+  .prin__title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  .prin__text {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+  .team-all {
+    justify-self: end;
+  }
+  .team {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  @media (max-width: 1023px) {
+    .prins {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kpis li,
+    .kpis li + li {
+      padding: 1.5rem 1rem 1.5rem 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .kpis li:nth-child(even) {
+      padding-left: 1rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 900px) {
+    .story__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .prins,
+    .team {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .team-all {
+      justify-self: start;
+    }
+  }
+</style>

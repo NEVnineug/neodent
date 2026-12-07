@@ -1,14 +1,23 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, mainNav } from '../data/site';
-import { categories, servicesByCategory, services } from '../data/services';
+import { useI18n, lp, basePath } from '../i18n';
+import { getSite, getNav, getCategories, getServices, servicesByCategory } from '../data/l10n';
 
 interface Props {
   tone?: 'dark' | 'light';
 }
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const { lang, t, l } = useI18n(Astro.url);
+const site = getSite(lang);
+const mainNav = getNav(lang);
+const categories = getCategories(lang);
+const services = getServices(lang);
+const path = basePath(Astro.url);
 const serviceSlugs = services.map((s) => '/' + s.slug);
+const other = lang === 'uk' ? 'ru' : 'uk';
+/* 404 has no counterpart: switch to the other language's home page. */
+const switchPath = path === '/404' ? '/' : path;
+const switchHref = lp(other, switchPath);
 const isActive = (href: string) =>
   path === href || (href === '/services' && serviceSlugs.includes(path));
 ---
@@ -32,30 +41,33 @@ const isActive = (href: string) =>
         ))
       }
       <li class="topbar__mail"><a href={`mailto:${site.emails[1]}`}>{site.emails[1]}</a></li>
+      <li class="topbar__lang">
+        <a href={switchHref} hreflang={other} lang={other} data-lang-switch title={other === 'ru' ? 'Русский' : 'Українська'}>{other === 'ru' ? 'Рус' : 'Укр'}</a>
+      </li>
     </ul>
   </div>
 </div>
 
 <header class="header" data-header>
   <div class="container header__inner">
-    <a href="/" class="header__logo" aria-label="NeoDent — на головну">
+    <a href={l('/')} class="header__logo" aria-label={t.toHome}>
       <Logo />
     </a>
 
-    <nav class="nav" aria-label="Головне меню">
+    <nav class="nav" aria-label={t.mainMenu}>
       <ul class="nav__list" role="list">
         <li class="nav__item nav__item--mega" data-mega>
           <a
-            href="/services"
+            href={l('/services')}
             class="nav__link"
             aria-current={isActive('/services') ? 'page' : undefined}
-          >Послуги</a>
+          >{t.services}</a>
           <button
             class="nav__toggle"
             type="button"
             aria-expanded="false"
             aria-controls="mega-services"
-            aria-label="Показати всі послуги"
+            aria-label={t.showAllServices}
             data-mega-toggle
           >
             <Icon name="chevron" />
@@ -67,9 +79,9 @@ const isActive = (href: string) =>
                   <div class="mega__col">
                     <p class="mega__title">{cat.title}</p>
                     <ul role="list">
-                      {servicesByCategory(cat.id).map((s) => (
+                      {servicesByCategory(lang, cat.id).map((s) => (
                         <li>
-                          <a href={`/${s.slug}`} class="mega__link" aria-current={path === '/' + s.slug ? 'page' : undefined}>
+                          <a href={l(`/${s.slug}`)} class="mega__link" aria-current={path === '/' + s.slug ? 'page' : undefined}>
                             <span>{s.navTitle ?? s.title}</span>
                             <Icon name="arrow" />
                           </a>
@@ -80,10 +92,10 @@ const isActive = (href: string) =>
                 ))
               }
               <div class="mega__promo">
-                <p class="mega__promo-title">Не знаєте, з чого почати?</p>
-                <p class="mega__promo-text">Запишіться на комплексний огляд порожнини рота — лікар оцінить стан зубів і складе план лікування.</p>
-                <button type="button" class="btn btn--primary btn--sm" data-book>Записатися на огляд</button>
-                <a href="/services" class="link-arrow">Усі послуги <Icon name="arrow" /></a>
+                <p class="mega__promo-title">{t.megaPromoTitle}</p>
+                <p class="mega__promo-text">{t.megaPromoText}</p>
+                <button type="button" class="btn btn--primary btn--sm" data-book>{t.bookCheckup}</button>
+                <a href={l('/services')} class="link-arrow">{t.allServices} <Icon name="arrow" /></a>
               </div>
             </div>
           </div>
@@ -91,7 +103,7 @@ const isActive = (href: string) =>
         {
           mainNav.slice(1).map((item) => (
             <li class="nav__item">
-              <a href={item.href} class="nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              <a href={l(item.href)} class="nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
@@ -105,32 +117,32 @@ const isActive = (href: string) =>
         <Icon name="phone" />
         <span>{site.phones[0].display}</span>
       </a>
-      <button type="button" class="btn btn--primary btn--sm header__cta" data-book>Записатися</button>
-      <button type="button" class="burger" aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+      <button type="button" class="btn btn--primary btn--sm header__cta" data-book>{t.book}</button>
+      <button type="button" class="burger" aria-label={t.openMenu} aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
         <Icon name="menu" />
       </button>
     </div>
   </div>
 </header>
 
-<dialog class="mmenu" id="mobile-menu" aria-label="Меню" data-menu>
+<dialog class="mmenu" id="mobile-menu" aria-label={t.menu} data-menu>
   <div class="mmenu__head">
-    <a href="/" class="mmenu__logo" aria-label="NeoDent — на головну"><Logo /></a>
-    <button type="button" class="mmenu__close" aria-label="Закрити меню" data-menu-close>
+    <a href={l('/')} class="mmenu__logo" aria-label={t.toHome}><Logo /></a>
+    <button type="button" class="mmenu__close" aria-label={t.closeMenu} data-menu-close>
       <Icon name="close" />
     </button>
   </div>
-  <nav class="mmenu__nav" aria-label="Мобільне меню">
+  <nav class="mmenu__nav" aria-label={t.mobileMenu}>
     <details class="mmenu__group" open={serviceSlugs.includes(path) || path === '/services'}>
-      <summary>Послуги <Icon name="chevron" /></summary>
+      <summary>{t.services} <Icon name="chevron" /></summary>
       {
         categories.map((cat) => (
           <div class="mmenu__cat">
             <p class="mmenu__cat-title">{cat.title}</p>
             <ul role="list">
-              {servicesByCategory(cat.id).map((s) => (
+              {servicesByCategory(lang, cat.id).map((s) => (
                 <li>
-                  <a href={`/${s.slug}`} aria-current={path === '/' + s.slug ? 'page' : undefined}>
+                  <a href={l(`/${s.slug}`)} aria-current={path === '/' + s.slug ? 'page' : undefined}>
                     {s.navTitle ?? s.title}
                   </a>
                 </li>
@@ -139,13 +151,13 @@ const isActive = (href: string) =>
           </div>
         ))
       }
-      <a href="/services" class="mmenu__all">Усі послуги <Icon name="arrow" /></a>
+      <a href={l('/services')} class="mmenu__all">{t.allServices} <Icon name="arrow" /></a>
     </details>
     <ul class="mmenu__list" role="list">
       {
         mainNav.slice(1).map((item) => (
           <li>
-            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <a href={l(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           </li>
@@ -154,7 +166,7 @@ const isActive = (href: string) =>
     </ul>
   </nav>
   <div class="mmenu__foot">
-    <button type="button" class="btn btn--primary btn--block" data-book>Записатися на огляд</button>
+    <button type="button" class="btn btn--primary btn--block" data-book>{t.bookCheckup}</button>
     <div class="mmenu__contacts">
       {
         site.phones.map((p) => (
@@ -166,6 +178,10 @@ const isActive = (href: string) =>
       <p><Icon name="clock" /> {site.hours.label} {site.hours.time}</p>
       <p><Icon name="pin" /> {site.address.line1}</p>
     </div>
+    <nav class="mmenu__lang" aria-label={t.langLabel}>
+      <a href={lp('uk', switchPath)} hreflang="uk" lang="uk" aria-current={lang === 'uk' ? 'true' : undefined} data-lang-switch>Українська</a>
+      <a href={lp('ru', switchPath)} hreflang="ru" lang="ru" aria-current={lang === 'ru' ? 'true' : undefined} data-lang-switch>Русский</a>
+    </nav>
   </div>
 </dialog>
 
@@ -220,6 +236,20 @@ const isActive = (href: string) =>
     color: #e9e9e7;
     font-weight: 550;
     font-variant-numeric: tabular-nums;
+  }
+  .topbar__lang a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    color: #e9e9e7;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .topbar__lang a:hover {
+    border-color: var(--orange);
   }
   @media (max-width: 1100px) {
     .topbar__addr,
@@ -674,5 +704,27 @@ const isActive = (href: string) =>
     width: 16px;
     height: 16px;
     color: var(--orange);
+  }
+  .mmenu__lang {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--dark-line);
+    border-radius: 999px;
+  }
+  .mmenu__lang a {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    border-radius: 999px;
+    color: var(--dark-muted);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mmenu__lang a[aria-current] {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
   }
 </style>

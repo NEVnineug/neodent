@@ -1,18 +1,5 @@
 ---
-/* The original site linked here but the page returned 404. Information about the dental lab lives on the prosthetics page. */
-const to = '/protezirovanie#laboratoriya';
+import View from '../views/LabRedirect.astro';
 ---
 
-<!doctype html>
-<html lang="uk">
-  <head>
-    <meta charset="utf-8" />
-    <title>Зуботехнічна лабораторія — NeoDent</title>
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href="https://neodent.com.ua/protezirovanie" />
-    <meta http-equiv="refresh" content={`0; url=${to}`} />
-  </head>
-  <body>
-    <p>Перенаправлення на сторінку <a href={to}>«Протезування»</a>…</p>
-  </body>
-</html>
+<View />

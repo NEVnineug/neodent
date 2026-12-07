@@ -1,32 +1,33 @@
 ---
 import Icon from './Icon.astro';
 import BookingForm from './BookingForm.astro';
-import { site } from '../data/site';
+import { useI18n } from '../i18n';
+import { getSite } from '../data/l10n';
+const { lang, t } = useI18n(Astro.url);
+const site = getSite(lang);
 ---
 
 <dialog class="booking" id="booking" aria-labelledby="booking-title" data-booking>
   <div class="booking__panel">
-    <button type="button" class="booking__close" aria-label="Закрити" data-booking-close>
+    <button type="button" class="booking__close" aria-label={t.close} data-booking-close>
       <Icon name="close" />
     </button>
     <aside class="booking__aside on-dark">
-      <p class="label">Запис на прийом</p>
-      <p class="booking__aside-title">Запрошуємо на комплексний огляд порожнини рота</p>
-      <p class="booking__aside-text">
-        На професійному стоматологічному обладнанні. Залиште номер — адміністратор передзвонить і підбере зручний час.
-      </p>
+      <p class="label">{t.bookingLabel}</p>
+      <p class="booking__aside-title">{t.bookingAsideTitle}</p>
+      <p class="booking__aside-text">{t.bookingAsideText}</p>
       <ul class="booking__facts" role="list">
         <li><Icon name="clock" /> {site.hours.label} {site.hours.time}</li>
         <li><Icon name="bolt" /> {site.generator}</li>
         <li><Icon name="pin" /> {site.address.line1}</li>
       </ul>
       <div class="booking__phones">
-        <p>Або зателефонуйте:</p>
+        <p>{t.orCall}</p>
         {site.phones.map((p) => <a href={p.href} data-track="call">{p.display}</a>)}
       </div>
     </aside>
     <div class="booking__main">
-      <h2 id="booking-title" class="booking__title">Записатися на огляд</h2>
+      <h2 id="booking-title" class="booking__title">{t.bookCheckup}</h2>
       <BookingForm id="booking-form" compact />
     </div>
   </div>

@@ -1,16 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../data/site';
+import { useI18n } from '../i18n';
+import { getSite } from '../data/l10n';
+const { lang, t } = useI18n(Astro.url);
+const site = getSite(lang);
 ---
 
-<div class="mbar" aria-label="Швидкі дії">
+<div class="mbar" aria-label={t.quickActions}>
   <a href={site.phones[0].href} class="mbar__call" data-track="call">
     <Icon name="phone" />
-    Зателефонувати
+    {t.call}
   </a>
   <button type="button" class="mbar__book" data-book>
     <Icon name="calendar" />
-    Записатися
+    {t.book}
   </button>
 </div>
 

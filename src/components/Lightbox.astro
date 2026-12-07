@@ -1,16 +1,18 @@
 ---
 import Icon from './Icon.astro';
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro.url);
 ---
 
-<dialog class="lb" id="lightbox" aria-label="Перегляд зображення" data-lightbox>
+<dialog class="lb" id="lightbox" aria-label={t.lbView} data-lightbox>
   <figure class="lb__figure">
     <img class="lb__img" alt="" data-lb-img />
     <figcaption class="lb__caption" data-lb-caption></figcaption>
   </figure>
   <p class="lb__count" data-lb-count aria-live="polite"></p>
-  <button type="button" class="lb__btn lb__close" aria-label="Закрити" data-lb-close><Icon name="close" /></button>
-  <button type="button" class="lb__btn lb__prev" aria-label="Попереднє зображення" data-lb-prev><Icon name="arrow-left" /></button>
-  <button type="button" class="lb__btn lb__next" aria-label="Наступне зображення" data-lb-next><Icon name="arrow" /></button>
+  <button type="button" class="lb__btn lb__close" aria-label={t.close} data-lb-close><Icon name="close" /></button>
+  <button type="button" class="lb__btn lb__prev" aria-label={t.lbPrev} data-lb-prev><Icon name="arrow-left" /></button>
+  <button type="button" class="lb__btn lb__next" aria-label={t.lbNext} data-lb-next><Icon name="arrow" /></button>
 </dialog>
 
 <style>

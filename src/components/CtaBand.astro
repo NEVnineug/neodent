@@ -2,7 +2,8 @@
 import Icon from './Icon.astro';
 import BookingForm from './BookingForm.astro';
 import Facets from './Facets.astro';
-import { site } from '../data/site';
+import { useI18n } from '../i18n';
+import { getSite } from '../data/l10n';
 
 interface Props {
   title?: string;
@@ -10,9 +11,11 @@ interface Props {
   service?: string;
   id?: string;
 }
+const { lang, t } = useI18n(Astro.url);
+const site = getSite(lang);
 const {
-  title = 'Запрошуємо на комплексний огляд',
-  text = 'Пройдіть огляд порожнини рота на професійному стоматологічному обладнанні. Залиште номер — адміністратор передзвонить і підбере зручний час.',
+  title = t.ctaTitle,
+  text = t.ctaText,
   service,
   id = 'cta-form',
 } = Astro.props;
@@ -22,7 +25,7 @@ const {
   <Facets class="cta__facets" />
   <div class="container cta__inner">
     <div class="cta__text on-dark" data-reveal>
-      <p class="label">Запис на прийом</p>
+      <p class="label">{t.bookingLabel}</p>
       <h2 class="h2" id={`${id}-title`}>{title}</h2>
       <p class="cta__lead">{text}</p>
       <ul class="cta__contacts" role="list">
@@ -46,7 +49,7 @@ const {
       </ul>
     </div>
     <div class="cta__card" data-reveal style="--d:1">
-      <p class="cta__card-title">Онлайн-запис</p>
+      <p class="cta__card-title">{t.ctaOnline}</p>
       <BookingForm id={id} service={service} />
     </div>
   </div>

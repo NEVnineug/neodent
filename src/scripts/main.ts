@@ -167,6 +167,30 @@ function initPhoneInputs() {
 }
 
 /* ---------- Forms ---------- */
+/* Visitor-facing messages in the page language. Mail to the clinic stays in Ukrainian. */
+const ru = document.documentElement.lang === 'ru';
+const msgs = ru
+  ? {
+      phoneEmpty: 'Укажите номер телефона',
+      phoneLen: 'Номер должен содержать 9 цифр после +380',
+      required: 'Заполните это поле',
+      email: 'Проверьте адрес почты',
+      okReview: 'Спасибо! Ваш отзыв отправлен клинике.',
+      okBooking: 'Спасибо! Заявка получена — администратор позвонит вам в ближайшее время.',
+      fail: 'Не удалось отправить форму. Пожалуйста, позвоните нам: +380 96 842 18 09.',
+      mailto: 'Мы открыли письмо в вашем почтовом приложении — осталось нажать «Отправить». Если письмо не открылось, позвоните: +380 96 842 18 09.',
+    }
+  : {
+      phoneEmpty: 'Вкажіть номер телефону',
+      phoneLen: 'Номер має містити 9 цифр після +380',
+      required: 'Заповніть це поле',
+      email: 'Перевірте адресу пошти',
+      okReview: 'Дякуємо! Ваш відгук надіслано клініці.',
+      okBooking: 'Дякуємо! Заявку отримано — адміністратор зателефонує вам найближчим часом.',
+      fail: 'Не вдалося надіслати форму. Будь ласка, зателефонуйте нам: +380 96 842 18 09.',
+      mailto: 'Ми відкрили лист у вашому поштовому застосунку — залишилося натиснути «Надіслати». Якщо лист не відкрився, зателефонуйте: +380 96 842 18 09.',
+    };
+
 function setError(field: HTMLInputElement | HTMLTextAreaElement, msg: string) {
   const err = field.getAttribute('aria-describedby');
   const el = err ? document.getElementById(err) : null;
@@ -178,12 +202,12 @@ function validateField(field: HTMLInputElement | HTMLTextAreaElement) {
   let msg = '';
   const v = field.value.trim();
   if (field.dataset.phone !== undefined) {
-    if (!v || v === '+380') msg = 'Вкажіть номер телефону';
-    else if (phoneDigits(v).length !== 9) msg = 'Номер має містити 9 цифр після +380';
+    if (!v || v === '+380') msg = msgs.phoneEmpty;
+    else if (phoneDigits(v).length !== 9) msg = msgs.phoneLen;
   } else if (field.required && !v) {
-    msg = 'Заповніть це поле';
+    msg = msgs.required;
   } else if (field.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-    msg = 'Перевірте адресу пошти';
+    msg = msgs.email;
   }
   setError(field, msg);
   return !msg;
@@ -243,20 +267,18 @@ function initForms() {
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ type, page: location.pathname, ...data }),
+            body: JSON.stringify({ type, lang: document.documentElement.lang, page: location.pathname, ...data }),
           });
           if (!res.ok) throw new Error(String(res.status));
           form.reset();
           form.dataset.sent = 'true';
           setStatus(
             'success',
-            type === 'review'
-              ? 'Дякуємо! Ваш відгук надіслано клініці.'
-              : 'Дякуємо! Заявку отримано — адміністратор зателефонує вам найближчим часом.',
+            type === 'review' ? msgs.okReview : msgs.okBooking,
           );
           track('form_submit', { form: type });
         } catch {
-          setStatus('error', 'Не вдалося надіслати форму. Будь ласка, зателефонуйте нам: +380 96 842 18 09.');
+          setStatus('error', msgs.fail);
         } finally {
           btn.removeAttribute('aria-busy');
         }
@@ -272,7 +294,7 @@ function initForms() {
       window.location.href = href;
       setStatus(
         'info',
-        'Ми відкрили лист у вашому поштовому застосунку — залишилося натиснути «Надіслати». Якщо лист не відкрився, зателефонуйте: +380 96 842 18 09.',
+        msgs.mailto,
       );
       track('form_submit', { form: type, method: 'mailto' });
     });
