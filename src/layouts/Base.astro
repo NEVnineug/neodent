@@ -14,7 +14,7 @@ interface Props {
   title: string;
   description: string;
   ogImage?: ImageMetadata;
-  /** dark = page begins with a graphite hero under the header */
+  /** dark = page begins with a dark petrol hero under the header */
   headerTone?: 'dark' | 'light';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
@@ -78,7 +78,7 @@ const ld = [clinicLd, ...jsonLd];
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     {(noindex || isPreview) && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#2b2b2b" />
+    <meta name="theme-color" content="#10323d" />
     <link rel="icon" href={withBase('/favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/manifest.webmanifest')} />

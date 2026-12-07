@@ -2,9 +2,9 @@
  * NeoDent design system
  * VOICE   calm, precise, clinical-premium; few hues, generous air
  * IDEA    the faceted tooth from the logo — straight cuts, fine lines, one orange spark
- * COLOUR  graphite #2B2B2B (brand) · white · brand orange #DB6923 as the single accent
+ * COLOUR  deep petrol #10323D (primary dark) · white · brand orange #DB6923 as the single accent
  * TYPE    Montserrat (geometric, echoes the wordmark) for headings · Inter for reading
- * LAYOUT  12-col grid ≤1240px, full-bleed graphite and paper bands, diagonal "facet" cuts
+ * LAYOUT  12-col grid ≤1240px, full-bleed petrol and paper bands, diagonal "facet" cuts
  */
 
 @import '@fontsource-variable/montserrat/index.css';
@@ -12,17 +12,17 @@
 
 :root {
   /* Brand */
-  --graphite-950: #161616;
-  --graphite-900: #1f1f1f;
-  --graphite-800: #2b2b2b; /* brand graphite */
-  --graphite-700: #383838;
-  --graphite-600: #464646; /* brand graphite (secondary) */
-  --graphite-500: #6b6b6b;
-  --graphite-400: #9a9a9a;
-  --graphite-300: #cfcfcd;
-  --graphite-200: #e4e3e0;
-  --graphite-100: #efeeeb;
-  --graphite-50: #f7f6f4;
+  --petrol-950: #071c23;
+  --petrol-900: #0b2731;
+  --petrol-800: #10323d; /* primary dark: deep petrol */
+  --petrol-700: #183f4b;
+  --petrol-600: #24505d;
+  --petrol-500: #566c74;
+  --petrol-400: #8ea0a6;
+  --petrol-300: #c8d3d6;
+  --petrol-200: #dfe6e8;
+  --petrol-100: #ebf0f1;
+  --petrol-50: #f4f7f8;
 
   --orange: #db6923; /* brand orange */
   --orange-hover: #e8803f;
@@ -33,15 +33,15 @@
 
   /* Semantic */
   --bg: #ffffff;
-  --paper: var(--graphite-50);
-  --ink: var(--graphite-800);
-  --ink-2: #4a4a4a;
-  --muted: var(--graphite-500);
-  --line: var(--graphite-200);
-  --line-strong: var(--graphite-300);
-  --dark: var(--graphite-800);
-  --dark-ink: #f4f3f0;
-  --dark-muted: #b8b8b6;
+  --paper: var(--petrol-50);
+  --ink: var(--petrol-800);
+  --ink-2: #36505a;
+  --muted: var(--petrol-500);
+  --line: var(--petrol-200);
+  --line-strong: var(--petrol-300);
+  --dark: var(--petrol-800);
+  --dark-ink: #f1f6f7;
+  --dark-muted: #aebfc4;
   --dark-line: rgba(255, 255, 255, 0.12);
   --focus: var(--orange);
   --success: #2f7d4f;
@@ -67,8 +67,8 @@
   --r: 8px;
   --r-lg: 14px;
   --cut: clamp(28px, 4vw, 64px); /* facet corner cut */
-  --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.06), 0 2px 8px rgba(20, 20, 20, 0.04);
-  --shadow: 0 2px 6px rgba(20, 20, 20, 0.05), 0 18px 40px -12px rgba(20, 20, 20, 0.18);
+  --shadow-sm: 0 1px 2px rgba(7, 28, 35, 0.06), 0 2px 8px rgba(7, 28, 35, 0.04);
+  --shadow: 0 2px 6px rgba(7, 28, 35, 0.05), 0 18px 40px -12px rgba(7, 28, 35, 0.2);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --header-h: 76px;
 }
@@ -164,7 +164,7 @@ textarea {
 }
 ::selection {
   background: var(--orange);
-  color: #1a1a1a;
+  color: #071c23;
 }
 
 .sr-only {
@@ -184,7 +184,7 @@ textarea {
   top: -100px;
   z-index: 200;
   background: var(--orange);
-  color: #1a1a1a;
+  color: #071c23;
   padding: 0.75rem 1rem;
   border-radius: var(--r);
   font-weight: 600;
@@ -297,7 +297,7 @@ textarea {
 /* ---------- Buttons ---------- */
 .btn {
   --btn-bg: var(--orange);
-  --btn-ink: #1a1a1a;
+  --btn-ink: #071c23;
   --btn-bg-hover: var(--orange-hover);
   display: inline-flex;
   align-items: center;
@@ -343,14 +343,14 @@ textarea {
   box-shadow: 0 10px 24px -10px rgba(219, 105, 35, 0.65);
 }
 .btn--dark {
-  --btn-bg: var(--graphite-800);
+  --btn-bg: var(--petrol-800);
   --btn-ink: #fff;
-  --btn-bg-hover: var(--graphite-950);
+  --btn-bg-hover: var(--petrol-950);
 }
 .btn--ghost {
   --btn-bg: transparent;
   --btn-ink: var(--ink);
-  --btn-bg-hover: var(--graphite-100);
+  --btn-bg-hover: var(--petrol-100);
   border-color: var(--line-strong);
 }
 .btn--ghost-light {
@@ -406,7 +406,7 @@ textarea {
   position: relative;
   overflow: hidden;
   border-radius: var(--r-lg);
-  background: var(--graphite-100);
+  background: var(--petrol-100);
 }
 .frame img {
   width: 100%;
@@ -488,10 +488,10 @@ select.input {
   padding-right: 2.5rem;
 }
 .input::placeholder {
-  color: var(--graphite-400);
+  color: var(--petrol-400);
 }
 .input:hover {
-  border-color: var(--graphite-400);
+  border-color: var(--petrol-400);
 }
 .input:focus {
   outline: none;
@@ -515,7 +515,7 @@ select.input {
   color: #fff;
 }
 .on-dark .input::placeholder {
-  color: #8f8f8d;
+  color: #8ea0a6;
 }
 .on-dark .input:hover {
   border-color: rgba(255, 255, 255, 0.4);
