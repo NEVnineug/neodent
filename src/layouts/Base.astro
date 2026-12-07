@@ -6,7 +6,7 @@ import BookingDialog from '../components/BookingDialog.astro';
 import MobileBar from '../components/MobileBar.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getSite } from '../data/l10n';
-import { useI18n, lp, basePath, htmlLang, ogLocale, langs } from '../i18n';
+import { useI18n, lp, basePath, htmlLang, ogLocale, langs, withBase } from '../i18n';
 import ogDefault from '../assets/img/hero.jpg';
 import { getImage } from 'astro:assets';
 
@@ -25,6 +25,8 @@ interface Props {
 const { title, description, ogImage, headerTone = 'dark', noindex = false, jsonLd = [], pageService } = Astro.props;
 const { lang, t } = useI18n(Astro.url);
 const site = getSite(lang);
+/** Any build not on the production domain (e.g. GitHub Pages) must stay out of search results. */
+const isPreview = !/(^|\.)neodent\.com\.ua$/.test(new URL(site.url).hostname);
 const base = basePath(Astro.url);
 const canonical = new URL(lp(lang, base), site.url).href;
 const alternates = langs.map((code) => ({ code, href: new URL(lp(code, base), site.url).href }));
@@ -40,7 +42,7 @@ const clinicLd = {
   alternateName: 'НеоДент',
   url: new URL(lp(lang, '/'), site.url).href,
   image: ogUrl,
-  logo: `${site.url}/apple-touch-icon.png`,
+  logo: site.url + withBase('/apple-touch-icon.png'),
   description: `${site.positioning}. ${t.footerAbout}`,
   telephone: site.phones.map((p) => p.href.replace('tel:', '')),
   email: site.emails[0],
@@ -75,11 +77,11 @@ const ld = [clinicLd, ...jsonLd];
     <link rel="canonical" href={canonical} />
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#2b2b2b" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:site_name" content="NeoDent" />

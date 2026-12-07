@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+// Production: https://neodent.com.ua at the root.
+// GitHub Pages preview: SITE_URL=https://<user>.github.io BASE_PATH=/<repo> (see .github/workflows/pages.yml).
 export default defineConfig({
-  site: 'https://neodent.com.ua',
+  site: process.env.SITE_URL || 'https://neodent.com.ua',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'never',
   build: {
     format: 'file',

@@ -8,25 +8,33 @@ export const langs: Lang[] = ['uk', 'ru'];
 export const htmlLang: Record<Lang, string> = { uk: 'uk', ru: 'ru' };
 export const ogLocale: Record<Lang, string> = { uk: 'uk_UA', ru: 'ru_UA' };
 
+/**
+ * Deploy base path ('' in production, e.g. '/neodent' for a GitHub Pages preview).
+ * Every internal link goes through lp()/withBase() so the site works under either.
+ */
+const BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
+export const withBase = (path: string) => BASE + path;
+const stripBase = (p: string) => (BASE && (p === BASE || p.startsWith(BASE + '/')) ? p.slice(BASE.length) || '/' : p);
+
 /** Language of the page being rendered, from its URL. */
 export function getLang(url: URL | string): Lang {
-  const p = typeof url === 'string' ? url : url.pathname;
+  const p = stripBase(typeof url === 'string' ? url : url.pathname);
   return /^\/ru(\/|\.html$|$)/.test(p) ? 'ru' : 'uk';
 }
 
 /** Path without the language prefix and the .html suffix: '/ru/contact.html' → '/contact'. */
 export function basePath(url: URL | string): string {
-  const p = (typeof url === 'string' ? url : url.pathname).replace(/\.html$/, '').replace(/\/index$/, '');
+  const p = stripBase(typeof url === 'string' ? url : url.pathname).replace(/\.html$/, '').replace(/\/index$/, '');
   const stripped = p.replace(/^\/ru(?=\/|$)/, '');
   return stripped.replace(/\/$/, '') || '/';
 }
 
 /** Localised link: lp('ru', '/contact') → '/ru/contact', lp('ru', '/') → '/ru'. Keeps #hash. */
 export function lp(lang: Lang, path: string): string {
-  if (lang === 'uk' || /^(https?:|mailto:|tel:|#)/.test(path)) return path;
+  if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
   const [p, hash] = path.split('#');
-  const out = p === '/' || p === '' ? '/ru' : '/ru' + p;
-  return hash ? `${out}#${hash}` : out;
+  const out = lang === 'uk' ? p || '/' : p === '/' || p === '' ? '/ru' : '/ru' + p;
+  return withBase(out) + (hash ? `#${hash}` : '');
 }
 
 /** Interface strings shared by components. */

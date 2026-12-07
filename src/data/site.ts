@@ -6,7 +6,8 @@ export const site = {
   nameUa: 'НеоДент',
   tagline: 'Ми створюємо ідеальні посмішки',
   positioning: 'Клініка естетичної стоматології та дентальної імплантації',
-  url: 'https://neodent.com.ua',
+  /** Production origin; a preview build (GitHub Pages) passes its own via SITE_URL. */
+  url: ((import.meta.env.SITE as string | undefined) ?? 'https://neodent.com.ua').replace(/\/$/, ''),
   city: 'Кривий Ріг',
   address: {
     line1: 'м-н Східний-3, вул. Лісового, 37',

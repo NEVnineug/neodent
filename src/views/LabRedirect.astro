@@ -1,6 +1,7 @@
 ---
 /* The original site linked here but the page returned 404. Information about the dental lab lives on the prosthetics page. */
 import { useI18n } from '../i18n';
+import { site } from '../data/site';
 const { lang, l } = useI18n(Astro.url);
 const to = l('/protezirovanie') + '#laboratoriya';
 const T = {
@@ -15,7 +16,7 @@ const T = {
     <meta charset="utf-8" />
     <title>{T.title}</title>
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href={`https://neodent.com.ua${l('/protezirovanie')}`} />
+    <link rel="canonical" href={site.url + l('/protezirovanie')} />
     <meta http-equiv="refresh" content={`0; url=${to}`} />
   </head>
   <body>

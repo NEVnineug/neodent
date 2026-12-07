@@ -41,6 +41,15 @@ npm run preview  # перегляд зібраної версії
 Google Tag Manager (`GTM-N3WQCQH`) підключається лише на домені neodent.com.ua і після завантаження сторінки.
 У `dataLayer` передаються події `call` (клік по телефону), `booking_open` та `form_submit`.
 
+## Попередній перегляд на GitHub Pages
+
+Workflow `.github/workflows/pages.yml` збирає сайт і публікує його на `https://<власник>.github.io/<репозиторій>/`
+після кожного пушу в робочу гілку (або вручну: Actions → Deploy preview to GitHub Pages → Run workflow).
+Одноразово потрібно ввімкнути: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+Для цієї збірки задаються `SITE_URL` і `BASE_PATH` (сайт працює з підшляхом `/neodent/`), а сторінки позначаються `noindex`,
+щоб копія не потрапила в пошук. Звичайна збірка (`npm run build`) — для домену neodent.com.ua, з кореня.
+
 ## Деплой
 
 Збірка використовує `build.format: 'file'`: сторінки генеруються як `implantacija.html` тощо.

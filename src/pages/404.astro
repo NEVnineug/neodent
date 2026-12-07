@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import Facets from '../components/Facets.astro';
 import { services } from '../data/services';
 import { site } from '../data/site';
+import { lp } from '../i18n';
 ---
 
 <Base title="Сторінку не знайдено" description="Такої сторінки не існує. Перейдіть на головну або оберіть послугу стоматології NeoDent." noindex>
@@ -14,13 +15,13 @@ import { site } from '../data/site';
       <h1 class="display">Сторінку не знайдено</h1>
       <p class="lead nf__lead">Можливо, посилання застаріло або в адресі помилка. Почніть з головної або оберіть потрібну послугу.</p>
       <div class="nf__actions">
-        <a href="/" class="btn btn--primary">На головну <Icon name="arrow" class="icon--arrow" /></a>
+        <a href={lp('uk', '/')} class="btn btn--primary">На головну <Icon name="arrow" class="icon--arrow" /></a>
         <a href={site.phones[0].href} class="btn btn--ghost-light" data-track="call"><Icon name="phone" /> {site.phones[0].display}</a>
       </div>
       <ul class="nf__links" role="list">
-        {services.map((s) => <li><a href={`/${s.slug}`}>{s.navTitle ?? s.title}</a></li>)}
+        {services.map((s) => <li><a href={lp('uk', `/${s.slug}`)}>{s.navTitle ?? s.title}</a></li>)}
       </ul>
-      <p class="nf__ru" lang="ru">Страница не найдена. <a href="/ru">Перейти на главную русской версии</a></p>
+      <p class="nf__ru" lang="ru">Страница не найдена. <a href={lp('ru', '/')}>Перейти на главную русской версии</a></p>
     </div>
   </section>
 </Base>
