@@ -5,84 +5,340 @@ import Facets from '../components/Facets.astro';
 import { services } from '../data/services';
 import { site } from '../data/site';
 import { lp } from '../i18n';
+
+const picks = [
+  'terapevticheskaja-stomatologij',
+  'implantacija',
+  'protezirovanie',
+  'jesteticheskaja-stomatologija',
+  'teeth-whitening',
+  'detskaja-stomatologija',
+];
+const links = [
+  ...picks
+    .map((slug) => services.find((s) => s.slug === slug))
+    .filter((s) => s !== undefined)
+    .map((s) => ({ href: lp('uk', `/${s.slug}`), label: s.navTitle ?? s.title })),
+  { href: lp('uk', '/doctors'), label: 'Лікарі' },
+  { href: lp('uk', '/contact'), label: 'Контакти' },
+];
+// lower arch: 11 slots, the middle one is the "missing" page
+const slots = Array.from({ length: 11 }, (_, i) => i);
 ---
 
 <Base title="Сторінку не знайдено" description="Такої сторінки не існує. Перейдіть на головну або оберіть послугу стоматології NeoDent." noindex>
-  <section class="nf">
-    <Facets class="nf__facets" accent />
-    <div class="container nf__inner">
-      <p class="label">Помилка 404</p>
-      <h1 class="display">Сторінку не знайдено</h1>
-      <p class="lead nf__lead">Можливо, посилання застаріло або в адресі помилка. Почніть з головної або оберіть потрібну послугу.</p>
-      <div class="nf__actions">
-        <a href={lp('uk', '/')} class="btn btn--primary">На головну <Icon name="arrow" class="icon--arrow" /></a>
-        <a href={site.phones[0].href} class="btn btn--ghost-light" data-track="call"><Icon name="phone" /> {site.phones[0].display}</a>
+  <section class="nd404 on-dark" aria-labelledby="nd404-t">
+    <Facets class="nd404__facets" />
+    <div class="container nd404__grid">
+      <div class="nd404__text">
+        <p class="label">Помилка 404 · сторінку не знайдено</p>
+        <h1 class="nd404__title" id="nd404-t">Сторінка випала, <span>як молочний зуб</span></h1>
+        <p class="lead nd404__lead">Не хвилюйтеся, таке трапляється: посилання застаріло або в адресі закралася помилка. На щастя, будь-яку прогалину можна заповнити — почніть з головної або оберіть потрібну послугу.</p>
+        <div class="nd404__actions">
+          <a href={lp('uk', '/')} class="btn btn--primary">На головну <Icon name="arrow" class="icon--arrow" /></a>
+          <button type="button" class="btn btn--ghost-light" data-book><Icon name="calendar" /> Записатися на прийом</button>
+        </div>
+        <p class="nd404__sub">Популярні послуги</p>
+        <ul class="nd404__links" role="list">
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+        <p class="nd404__phone">
+          <Icon name="phone" /> Адміністратор підкаже:
+          <a href={site.phones[0].href} data-track="call">{site.phones[0].display}</a>
+        </p>
+        <p class="nd404__ru" lang="ru">Страница не найдена. <a href={lp('ru', '/')}>Перейти на главную русской версии</a></p>
       </div>
-      <ul class="nf__links" role="list">
-        {services.map((s) => <li><a href={lp('uk', `/${s.slug}`)}>{s.navTitle ?? s.title}</a></li>)}
-      </ul>
-      <p class="nf__ru" lang="ru">Страница не найдена. <a href={lp('ru', '/')}>Перейти на главную русской версии</a></p>
+
+      <div class="nd404__art" aria-hidden="true">
+        <svg viewBox="0 0 560 460" focusable="false">
+          <defs>
+            <linearGradient id="nd404Glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#24505d" stop-opacity=".9" />
+              <stop offset="1" stop-color="#10323d" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="nd404Mirror" cx=".35" cy=".3" r=".9">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".9" />
+              <stop offset=".55" stop-color="#c8d3d6" stop-opacity=".8" />
+              <stop offset="1" stop-color="#8ea0a6" stop-opacity=".9" />
+            </radialGradient>
+          </defs>
+          <circle cx="280" cy="210" r="200" fill="url(#nd404Glow)" />
+
+          <!-- 4 · tooth · 4 -->
+          <g font-family="'Montserrat Variable',Montserrat,Arial,sans-serif" font-weight="700" font-size="210" fill="#f1f6f7" text-anchor="middle" letter-spacing="-6">
+            <text x="112" y="300">4</text>
+            <text x="452" y="300">4</text>
+          </g>
+          <g transform="translate(202 112)">
+            <g class="nd404__tooth">
+              <path d="M12 12 63 0 78 15 93 0 144 12 156 45 117 99 102 180 78 105 54 180 39 99 0 45Z" fill="#f1f6f7" />
+              <path d="M78 15 93 0 144 12 78 60Z" fill="#db6923" />
+              <g fill="none" stroke="#10323d" stroke-width="1.6" stroke-linejoin="round" opacity=".55">
+                <path d="M78 15v45M12 12l66 48 66-48M0 45l78 15 78-15M39 99l39-39 39 39M39 99l39 6 39-6M63 0l15 60" />
+              </g>
+              <!-- friendly face -->
+              <g fill="#10323d">
+                <circle cx="60" cy="78" r="4.5" />
+                <circle cx="96" cy="78" r="4.5" />
+              </g>
+              <path d="M66 92 q12 9 24 0" fill="none" stroke="#10323d" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </g>
+          <!-- wiggle marks -->
+          <g class="nd404__wig" fill="none" stroke="#ee8445" stroke-width="3" stroke-linecap="round">
+            <path d="M190 150 q-12 16 0 32" />
+            <path d="M176 142 q-18 24 0 48" opacity=".6" />
+            <path d="M370 150 q12 16 0 32" />
+            <path d="M384 142 q18 24 0 48" opacity=".6" />
+          </g>
+
+          <!-- dental mirror -->
+          <g transform="translate(470 40)">
+            <g class="nd404__mirror">
+              <rect x="-4" y="40" width="8" height="150" rx="4" fill="#8ea0a6" transform="rotate(32)" />
+              <rect x="-3" y="12" width="6" height="34" rx="3" fill="#c8d3d6" transform="rotate(32)" />
+              <circle r="26" fill="url(#nd404Mirror)" stroke="#dfe6e8" stroke-width="4" />
+              <path d="M-12 -10 a16 16 0 0 1 12 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- sparkles -->
+          <g fill="#ee8445">
+            <path class="nd404__spark" d="M96 70 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" />
+            <path class="nd404__spark nd404__spark--2" d="M520 250 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" />
+          </g>
+          <path class="nd404__spark nd404__spark--3" d="M300 64 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#f1f6f7" />
+
+          <!-- lower arch: one gap -->
+          <g transform="translate(0 342)">
+            <path d="M40 18 C 140 72, 420 72, 520 18 L520 62 C 420 104, 140 104, 40 62 Z" fill="#183f4b" />
+            {slots.map((i) => {
+              const x = 64 + i * 40;
+              const y = 18 + Math.round(Math.pow((i - 5) / 5, 2) * -22 + 22);
+              return i === 5 ? (
+                <g class="nd404__gap">
+                  <rect x={x - 15} y={y - 4} width="30" height="34" rx="9" fill="none" stroke="#ee8445" stroke-width="2" stroke-dasharray="5 4" />
+                  <text x={x} y={y + 18} text-anchor="middle" font-family="'Montserrat Variable',Montserrat,Arial,sans-serif" font-weight="700" font-size="10" fill="#ee8445">404</text>
+                </g>
+              ) : (
+                <path d={`M${x - 14} ${y + 2} q0 -8 8 -8 h12 q8 0 8 8 l-3 26 q-1 6 -7 6 h-8 q-6 0 -7 -6z`} fill="#f1f6f7" opacity={0.92 - Math.abs(i - 5) * 0.05} />
+              );
+            })}
+          </g>
+        </svg>
+        <div class="nd404__badge"><Icon name="sparkle" /> Порада лікаря: почніть з головної</div>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .nf {
+  .nd404 {
     position: relative;
     overflow: hidden;
     background: var(--petrol-800);
     color: #fff;
-    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem);
   }
-  .nf__facets {
+  .nd404__facets {
     position: absolute;
-    right: -4%;
-    top: 8%;
-    width: min(520px, 55vw);
-    color: rgba(255, 255, 255, 0.08);
+    left: -6%;
+    bottom: -18%;
+    width: min(460px, 50vw);
+    color: rgba(255, 255, 255, 0.06);
   }
-  .nf__inner {
+  .nd404__grid {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
   }
-  .nf :global(.label) {
+  .nd404__title {
+    font-size: var(--fs-h1);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    color: #fff;
+  }
+  .nd404__title span {
     color: var(--orange-on-dark);
   }
-  .nf__lead {
+  .nd404__lead {
     color: var(--dark-muted);
     margin-top: 1.25rem;
   }
-  .nf__actions {
+  .nd404__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2rem;
   }
-  .nf__links {
+  .nd404__sub {
+    margin-top: 2.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-small);
+    color: var(--dark-muted);
+  }
+  .nd404__links {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 3rem;
-    max-width: 760px;
+    margin-top: 0.85rem;
+    padding: 0;
+    max-width: 640px;
   }
-  .nf__links a {
+  .nd404__links a {
     display: inline-block;
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.95rem;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 999px;
+    color: #fff;
     text-decoration: none;
     font-size: var(--fs-small);
-    transition: border-color 0.2s;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
   }
-  .nf__links a:hover {
+  .nd404__links a:hover {
     border-color: var(--orange);
+    background: rgba(219, 105, 35, 0.12);
   }
-  .nf__ru {
-    margin-top: 2rem;
+  .nd404__phone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
     color: var(--dark-muted);
     font-size: var(--fs-small);
   }
-  .nf__ru a {
+  .nd404__phone :global(.icon) {
+    color: var(--orange-on-dark);
+  }
+  .nd404__phone a {
     color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(238, 132, 69, 0.6);
+    white-space: nowrap;
+  }
+  .nd404__ru {
+    margin-top: 1.5rem;
+    color: var(--dark-muted);
+    font-size: var(--fs-xs);
+  }
+  .nd404__ru a {
+    color: #fff;
+  }
+
+  /* illustration */
+  .nd404__art {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+  }
+  .nd404__art > svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .nd404__tooth {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: nd404Wiggle 3.2s ease-in-out infinite;
+  }
+  .nd404__wig {
+    animation: nd404Fade 3.2s ease-in-out infinite;
+  }
+  .nd404__mirror {
+    transform-origin: 0 0;
+    animation: nd404Peek 6s ease-in-out infinite;
+  }
+  .nd404__spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nd404Twinkle 2.6s ease-in-out infinite;
+  }
+  .nd404__spark--2 {
+    animation-delay: -0.9s;
+  }
+  .nd404__spark--3 {
+    animation-delay: -1.7s;
+  }
+  .nd404__gap {
+    animation: nd404Fade 2.4s ease-in-out infinite;
+  }
+  .nd404__badge {
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--petrol-800);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    box-shadow: var(--shadow);
+    animation: nd404Float 6s ease-in-out infinite;
+  }
+  .nd404__badge :global(.icon) {
+    color: var(--orange-ink);
+  }
+  @keyframes nd404Wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(-6deg); }
+    20% { transform: rotate(5deg); }
+    30% { transform: rotate(-3deg); }
+    40% { transform: rotate(0deg); }
+  }
+  @keyframes nd404Fade {
+    0%, 100% { opacity: 0.35; }
+    15%, 35% { opacity: 1; }
+  }
+  @keyframes nd404Peek {
+    0%, 100% { transform: rotate(0deg) translate(0, 0); }
+    50% { transform: rotate(-14deg) translate(-26px, 18px); }
+  }
+  @keyframes nd404Twinkle {
+    0%, 100% { transform: scale(0.6); opacity: 0.4; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes nd404Float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @media (max-width: 960px) {
+    .nd404__grid {
+      grid-template-columns: 1fr;
+    }
+    .nd404__art {
+      order: -1;
+      max-width: 440px;
+    }
+  }
+  @media (max-width: 560px) {
+    .nd404__art {
+      max-width: 330px;
+    }
+    .nd404__badge {
+      display: none;
+    }
+    .nd404__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nd404 *,
+    .nd404 :global(*) {
+      animation: none !important;
+    }
   }
 </style>
