@@ -8,7 +8,7 @@ import { lp } from '../i18n';
 ---
 
 <Base title="Сторінку не знайдено" description="Такої сторінки не існує. Перейдіть на головну або оберіть послугу стоматології NeoDent." noindex>
-  <section class="nf">
+  <section class="nf panel grain on-dark">
     <Facets class="nf__facets" accent />
     <div class="container nf__inner">
       <p class="label">Помилка 404</p>
@@ -30,9 +30,13 @@ import { lp } from '../i18n';
   .nf {
     position: relative;
     overflow: hidden;
-    background: var(--petrol-800);
+    margin-top: calc(var(--frame) - var(--hdr-space));
+    background:
+      radial-gradient(55% 80% at 90% 10%, rgba(36, 80, 93, 0.85), transparent 70%),
+      var(--petrol-800);
     color: #fff;
-    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+    padding-top: calc(var(--header-h) + var(--hdr-inset) + clamp(3rem, 2rem + 5vw, 7rem));
+    padding-bottom: clamp(4rem, 3rem + 6vw, 8rem);
   }
   .nf__facets {
     position: absolute;

@@ -6,6 +6,7 @@ import { getCategories, getServices, servicesByCategory } from '../data/l10n';
 const { lang, l } = useI18n(Astro.url);
 const categories = getCategories(lang);
 const services = getServices(lang);
+const num = (slug: string) => String(services.findIndex((s) => s.slug === slug) + 1).padStart(2, '0');
 ---
 
 <div class="sidx" data-sidx>
@@ -21,6 +22,7 @@ const services = getServices(lang);
             {servicesByCategory(lang, cat.id).map((s) => (
               <li>
                 <a href={l(`/${s.slug}`)} class="sidx__row" data-sidx-key={s.slug}>
+                  <span class="sidx__num" aria-hidden="true">{num(s.slug)}</span>
                   <span class="sidx__name">{s.navTitle ?? s.title}</span>
                   <span class="sidx__short">{s.short}</span>
                   <Icon name="arrow" class="sidx__arrow" />
@@ -36,7 +38,7 @@ const services = getServices(lang);
     {
       services.map((s, i) => (
         <div class:list={['sidx__card', { 'is-active': i === 0 }]} data-sidx-card={s.slug}>
-          <div class="sidx__img facet-tl">
+          <div class="sidx__img">
             <Img src={s.image} alt="" sizes="(min-width: 1024px) 520px, 0px" widths={[520, 800, 1040]} aspect={4 / 3} />
           </div>
           <p class="sidx__ptitle">{s.title}</p>
@@ -63,12 +65,12 @@ const services = getServices(lang);
 <style>
   .sidx {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 4rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
     align-items: start;
   }
   .sidx__group + .sidx__group {
-    margin-top: 2.75rem;
+    margin-top: 3rem;
   }
   .sidx__cat {
     display: flex;
@@ -77,14 +79,18 @@ const services = getServices(lang);
     gap: 1rem;
     font-family: var(--font-display);
     font-weight: 650;
-    font-size: var(--fs-small);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--orange-ink);
-    padding-bottom: 0.75rem;
+    padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--ink);
   }
   .sidx__cat span {
     font-family: var(--font-text);
     font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
     font-size: var(--fs-xs);
     color: var(--muted);
     text-align: right;
@@ -95,59 +101,95 @@ const services = getServices(lang);
   .sidx__row {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) 24px;
-    gap: 1.5rem;
+    grid-template-columns: 2.75rem minmax(0, 0.95fr) minmax(0, 1.05fr) 44px;
+    gap: 1.25rem;
     align-items: center;
-    padding: 1.3rem 0;
+    padding: 1.35rem 0.25rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
     color: var(--ink);
+    isolation: isolate;
+  }
+  /* soft highlight that grows from the left on hover */
+  .sidx__row::before {
+    content: '';
+    position: absolute;
+    inset: 4px -1rem;
+    z-index: -1;
+    border-radius: 16px;
+    background: var(--paper);
+    transform: scaleX(0.96);
+    opacity: 0;
     transition:
-      padding 0.35s var(--ease),
-      background-color 0.35s var(--ease);
+      opacity 0.3s var(--ease),
+      transform 0.4s var(--ease-out);
+  }
+  .sidx__num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-xs);
+    color: var(--petrol-400);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.25s;
   }
   .sidx__name {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
-    letter-spacing: -0.015em;
-    line-height: 1.25;
-    transition: color 0.25s;
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    transition:
+      color 0.25s,
+      transform 0.4s var(--ease-out);
   }
   .sidx__short {
     font-size: var(--fs-small);
     color: var(--muted);
     line-height: 1.5;
   }
-  .sidx__arrow {
-    width: 22px;
-    height: 22px;
-    color: var(--orange);
-    transition: transform 0.35s var(--ease);
+  .sidx__row :global(.sidx__arrow) {
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    transition:
+      transform 0.4s var(--ease-out),
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
   }
-  .sidx__row:hover,
-  .sidx__row:focus-visible {
-    padding-inline: 1rem;
-    background: var(--paper);
+  .sidx__row:hover::before,
+  .sidx__row:focus-visible::before {
+    opacity: 1;
+    transform: none;
   }
   .sidx__row:hover .sidx__name {
     color: var(--orange-ink);
+    transform: translateX(4px);
   }
-  .sidx__row:hover .sidx__arrow {
-    transform: translateX(4px) rotate(-45deg);
+  .sidx__row:hover .sidx__num {
+    color: var(--orange);
+  }
+  .sidx__row:hover :global(.sidx__arrow) {
+    transform: rotate(-45deg);
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #071c23;
   }
   .sidx__preview {
     position: sticky;
-    top: calc(var(--header-h) + 2rem);
+    top: calc(var(--hdr-space) + 1.5rem);
     display: grid;
   }
   .sidx__card {
     grid-area: 1 / 1;
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px) scale(0.985);
     transition:
       opacity 0.45s var(--ease),
-      transform 0.45s var(--ease);
+      transform 0.6s var(--ease-out);
     pointer-events: none;
   }
   .sidx__card.is-active {
@@ -157,6 +199,7 @@ const services = getServices(lang);
   .sidx__img {
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: var(--r-xl);
     background: var(--petrol-100);
   }
   .sidx__img :global(img) {
@@ -167,8 +210,9 @@ const services = getServices(lang);
   .sidx__ptitle {
     margin-top: 1.25rem;
     font-family: var(--font-display);
-    font-weight: 650;
-    font-size: 1.25rem;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
   }
   .sidx__ptext {
     margin-top: 0.4rem;
@@ -185,17 +229,25 @@ const services = getServices(lang);
   }
   @media (max-width: 640px) {
     .sidx__row {
-      grid-template-columns: minmax(0, 1fr) 22px;
-      gap: 0.35rem 1rem;
-      padding: 1.1rem 0;
+      grid-template-columns: 2rem minmax(0, 1fr) 40px;
+      gap: 0.3rem 0.75rem;
+      padding: 1.15rem 0;
+    }
+    .sidx__num {
+      grid-row: 1;
+      align-self: start;
+      padding-top: 0.35rem;
     }
     .sidx__short {
-      grid-column: 1;
+      grid-column: 2;
       grid-row: 2;
     }
-    .sidx__arrow {
-      grid-column: 2;
+    .sidx__row :global(.sidx__arrow) {
+      grid-column: 3;
       grid-row: 1 / span 2;
+      width: 40px;
+      height: 40px;
+      padding: 11px;
     }
     .sidx__cat span {
       display: none;

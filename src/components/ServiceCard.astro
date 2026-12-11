@@ -33,12 +33,13 @@ const { t, l } = useI18n(Astro.url);
     color: var(--ink);
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-xl);
     overflow: hidden;
+    padding: 8px;
     transition:
       border-color 0.3s,
-      box-shadow 0.4s var(--ease),
-      transform 0.4s var(--ease);
+      box-shadow 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
   }
   .scard:hover {
     border-color: transparent;
@@ -48,6 +49,7 @@ const { t, l } = useI18n(Astro.url);
   .scard__img {
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: calc(var(--r-xl) - 8px);
     background: var(--petrol-100);
   }
   .scard--compact .scard__img {
@@ -66,7 +68,7 @@ const { t, l } = useI18n(Astro.url);
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 1.35rem 1.4rem 1.4rem;
+    padding: 1.15rem 0.9rem 0.9rem;
     flex: 1;
   }
   .scard__title {
@@ -87,12 +89,19 @@ const { t, l } = useI18n(Astro.url);
     font-size: var(--fs-small);
   }
   .scard__more .icon {
-    width: 16px;
-    height: 16px;
-    color: var(--orange);
-    transition: transform 0.3s var(--ease);
+    width: 30px;
+    height: 30px;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--orange-tint);
+    color: var(--orange-ink);
+    transition:
+      transform 0.4s var(--ease-out),
+      background-color 0.3s;
   }
   .scard:hover .scard__more .icon {
-    transform: translateX(4px);
+    transform: rotate(-45deg);
+    background: var(--orange);
+    color: #071c23;
   }
 </style>

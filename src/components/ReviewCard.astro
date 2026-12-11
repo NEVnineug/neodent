@@ -27,15 +27,25 @@ const { review, clamp = false } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    padding: 1.75rem;
+    padding: clamp(1.5rem, 1rem + 1vw, 2rem);
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-xl);
     height: 100%;
+    transition:
+      box-shadow 0.45s var(--ease-out),
+      transform 0.45s var(--ease-out);
+  }
+  .rcard:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
   }
   .rcard__q {
-    width: 30px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+    border-radius: 50%;
+    background: var(--orange-tint);
     color: var(--orange);
     fill: var(--orange);
     stroke: none;
@@ -65,7 +75,7 @@ const { review, clamp = false } = Astro.props;
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: var(--petrol-800);
+    background: linear-gradient(140deg, var(--petrol-600), var(--petrol-900));
     color: #fff;
     font-family: var(--font-display);
     font-weight: 650;

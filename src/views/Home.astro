@@ -9,7 +9,7 @@ import ReviewCard from '../components/ReviewCard.astro';
 import Gallery from '../components/Gallery.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { useI18n, plural } from '../i18n';
-import { getSite, getDoctors } from '../data/l10n';
+import { getSite, getDoctors, getServices } from '../data/l10n';
 import { reviews } from '../data/reviews';
 import hero from '../assets/img/hero.jpg';
 import work10 from '../assets/clinic/work10.jpg';
@@ -27,6 +27,7 @@ import penguin from '../assets/implant/penguin-measure.jpg';
 const { lang, t, l } = useI18n(Astro.url);
 const site = getSite(lang);
 const doctors = getDoctors(lang);
+const services = getServices(lang);
 const n = reviews.length;
 
 const T = {
@@ -35,7 +36,15 @@ const T = {
     description:
       'Клініка естетичної стоматології та дентальної імплантації в Кривому Розі. Лікування зубів для всієї родини, мікроскоп, імплантація. Щодня 09:00–19:00.',
     heroLabel: 'Стоматологія для всієї родини · Кривий Ріг',
-    heroTitle: 'Ми створюємо ідеальні посмішки',
+    heroTitle: ['Ми створюємо', 'ідеальні', 'посмішки'],
+    stats: [
+      ['40', 'років досвіду головного лікаря'],
+      ['20–30×', 'збільшення під дентальним мікроскопом'],
+      ['10', 'напрямів стоматології в одній клініці'],
+      ['7/7', 'приймаємо щодня з 09:00 до 19:00'],
+    ],
+    statsLabel: 'Клініка в цифрах',
+    marquee: 'Послуги клініки',
     heroLead:
       'Клініка естетичної стоматології та дентальної імплантації. Новітнє обладнання, digital-технології і лікування під мікроскопом — безболісно, безпечно й комфортно.',
     daily: ['Щодня', '09:00–19:00'],
@@ -104,7 +113,15 @@ const T = {
     description:
       'Клиника эстетической стоматологии и дентальной имплантации в Кривом Роге. Лечение зубов для всей семьи, микроскоп, имплантация. Ежедневно 09:00–19:00.',
     heroLabel: 'Стоматология для всей семьи · Кривой Рог',
-    heroTitle: 'Мы создаём безупречные улыбки',
+    heroTitle: ['Мы создаём', 'безупречные', 'улыбки'],
+    stats: [
+      ['40', 'лет опыта главного врача'],
+      ['20–30×', 'увеличение под дентальным микроскопом'],
+      ['10', 'направлений стоматологии в одной клинике'],
+      ['7/7', 'принимаем ежедневно с 09:00 до 19:00'],
+    ],
+    statsLabel: 'Клиника в цифрах',
+    marquee: 'Услуги клиники',
     heroLead:
       'Клиника эстетической стоматологии и дентальной имплантации. Новейшее оборудование, digital-технологии и лечение под микроскопом — безболезненно, безопасно и комфортно.',
     daily: ['Ежедневно', '09:00–19:00'],
@@ -182,12 +199,14 @@ const latest = reviews.slice(0, 8);
   description={T.description}
 >
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero panel grain on-dark">
     <Facets class="hero__facets" />
     <div class="container hero__inner">
       <div class="hero__text">
         <p class="label hero__label">{T.heroLabel}</p>
-        <h1 class="display hero__title">{T.heroTitle}</h1>
+        <h1 class="display hero__title">
+          {T.heroTitle[0]} <span class="accent">{T.heroTitle[1]}</span> {T.heroTitle[2]}
+        </h1>
         <p class="hero__lead">{T.heroLead}</p>
         <div class="hero__actions">
           <button type="button" class="btn btn--primary" data-book>
@@ -198,41 +217,56 @@ const latest = reviews.slice(0, 8);
             {site.phones[0].display}
           </a>
         </div>
-        <ul class="hero__facts" role="list">
-          <li>
-            <Icon name="clock" />
-            <span><strong>{T.daily[0]}</strong> {T.daily[1]}</span>
-          </li>
-          <li>
-            <Icon name="bolt" />
-            <span><strong>{T.gen[0]}</strong> {T.gen[1]}</span>
-          </li>
-          <li>
-            <Icon name="pin" />
-            <span><strong>{T.addr[0]}</strong> {T.addr[1]}</span>
-          </li>
-        </ul>
       </div>
       <div class="hero__media">
         <div class="hero__img facet-tl">
           <Img
             src={hero}
             alt={T.heroAlt}
-            sizes="(min-width: 1024px) 640px, 100vw"
+            sizes="(min-width: 1024px) 600px, 100vw"
             priority
-            widths={[480, 640, 900, 1280]}
+            widths={[480, 640, 900, 1200]}
           />
         </div>
-        <div class="hero__badge hero__badge--exp">
-          <strong>40</strong>
-          <span>{T.expBadge[0]}<br />{T.expBadge[1]}</span>
-        </div>
         <div class="hero__badge hero__badge--mic">
-          <Icon name="microscope" />
+          <span class="hero__badge-icon"><Icon name="microscope" /></span>
           <span>{T.micBadge[0]}<br /><b>{T.micBadge[1]}</b></span>
+        </div>
+        <div class="hero__badge hero__badge--gen">
+          <span class="hero__badge-icon"><Icon name="bolt" /></span>
+          <span><b>{T.gen[0]}</b> {T.gen[1]}</span>
         </div>
       </div>
     </div>
+    <div class="container">
+      <ul class="hero__stats" role="list" aria-label={T.statsLabel}>
+        {
+          T.stats.map(([value, label], i) => (
+            <li class="stat" style={`--d:${i}`}>
+              <span class="stat__value">{value}</span>
+              <span class="stat__label">{label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <nav class="marquee" aria-label={T.marquee}>
+      <div class="marquee__track">
+        {
+          [0, 1].map((copy) => (
+            <ul class="marquee__list" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {services.map((s) => (
+                <li>
+                  <a href={l(`/${s.slug}`)} tabindex={copy === 1 ? -1 : undefined}>
+                    {s.navTitle ?? s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </nav>
   </section>
 
   <!-- SERVICES -->
@@ -256,7 +290,7 @@ const latest = reviews.slice(0, 8);
   <section class="section section--paper why" aria-labelledby="why-title">
     <div class="container why__inner">
       <div class="why__media" data-reveal>
-        <div class="why__img1 facet-tl">
+        <div class="why__img1 facet-tl" data-drift>
           <Img src={work10} alt={T.whyAlt1} sizes="(min-width: 1024px) 460px, 80vw" aspect={3 / 4} widths={[460, 700, 920]} />
         </div>
         <div class="why__img2">
@@ -271,6 +305,7 @@ const latest = reviews.slice(0, 8);
           {
             pillars.map((p, i) => (
               <li class="pillar" data-reveal style={`--d:${i}`}>
+                <span class="pillar__num" aria-hidden="true">0{i + 1}</span>
                 <span class="pillar__icon">
                   <Icon name={p.icon} />
                 </span>
@@ -413,87 +448,81 @@ const latest = reviews.slice(0, 8);
 </Base>
 
 <style>
-  /* HERO */
+  /* HERO — inset petrol panel under the floating header */
   .hero {
-    position: relative;
-    background: var(--petrol-800);
+    margin-top: calc(var(--frame) - var(--hdr-space));
+    padding-top: calc(var(--header-h) + var(--hdr-inset) + clamp(2.5rem, 1.5rem + 4vw, 5.5rem));
+    background:
+      radial-gradient(60% 70% at 85% 20%, rgba(36, 80, 93, 0.9), transparent 70%),
+      var(--petrol-800);
     color: var(--dark-ink);
     overflow: hidden;
-    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 5vw, 6.5rem);
   }
   .hero__facets {
     position: absolute;
-    left: -8%;
-    bottom: -38%;
-    width: min(760px, 90vw);
-    color: rgba(255, 255, 255, 0.06);
+    left: -10%;
+    bottom: -30%;
+    width: min(820px, 95vw);
+    color: rgba(255, 255, 255, 0.05);
+    z-index: -1;
   }
   .hero__inner {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 3rem clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3rem clamp(2rem, 5vw, 5.5rem);
     align-items: center;
-  }
-  .hero__label {
-    color: var(--orange-on-dark);
   }
   .hero__title {
     color: #fff;
-    max-width: 11em;
+    max-width: 10.5em;
+    font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.6rem);
+  }
+  .hero__title .accent {
+    position: relative;
+    white-space: nowrap;
   }
   .hero__lead {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
     font-size: var(--fs-lead);
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--dark-muted);
-    max-width: 33em;
+    max-width: 32em;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
   }
-  .hero__facts {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: clamp(2.5rem, 2rem + 2vw, 3.75rem);
-    border-top: 1px solid var(--dark-line);
+  .hero__text > * {
+    animation: rise 1s var(--ease-out) both;
   }
-  .hero__facts li {
-    display: flex;
-    gap: 0.7rem;
-    align-items: flex-start;
-    padding: 1.1rem 1rem 0 0;
-    font-size: var(--fs-small);
-    line-height: 1.4;
-    color: var(--dark-muted);
+  .hero__text > :nth-child(2) {
+    animation-delay: 0.08s;
   }
-  .hero__facts li + li {
-    padding-left: 1rem;
-    border-left: 1px solid var(--dark-line);
+  .hero__text > :nth-child(3) {
+    animation-delay: 0.16s;
   }
-  .hero__facts strong {
-    display: block;
-    color: #fff;
-    font-weight: 600;
+  .hero__text > :nth-child(4) {
+    animation-delay: 0.24s;
   }
-  .hero__facts .icon {
-    width: 18px;
-    height: 18px;
-    color: var(--orange);
-    margin-top: 2px;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
   }
   .hero__media {
     position: relative;
+    animation: rise 1.2s var(--ease-out) 0.1s both;
   }
   .hero__img {
-    aspect-ratio: 5 / 6;
-    max-height: 640px;
+    aspect-ratio: 4 / 5;
+    max-height: 660px;
     width: 100%;
     overflow: hidden;
+    border-radius: var(--r-xl);
     background: var(--petrol-700);
   }
   .hero__img :global(img) {
@@ -501,105 +530,215 @@ const latest = reviews.slice(0, 8);
     height: 100%;
     object-fit: cover;
     object-position: 62% center;
-    animation: hero-zoom 1.6s var(--ease) both;
+    animation: hero-zoom 2s var(--ease-out) both;
   }
   @keyframes hero-zoom {
     from {
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
   }
   .hero__badge {
     position: absolute;
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    background: #fff;
-    color: var(--ink);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
-    padding: 1rem 1.25rem;
-    animation: badge-in 0.9s var(--ease) both;
-  }
-  .hero__badge--exp {
-    left: -1.75rem;
-    bottom: 2.25rem;
-    animation-delay: 0.35s;
-  }
-  .hero__badge--exp strong {
-    font-family: var(--font-display);
-    font-size: 2.6rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--orange-ink);
-  }
-  .hero__badge--exp span {
-    font-size: var(--fs-xs);
-    line-height: 1.35;
-    color: var(--ink-2);
-  }
-  .hero__badge--mic {
-    right: 1.25rem;
-    top: 1.25rem;
-    background: rgba(11, 39, 49, 0.82);
-    backdrop-filter: blur(8px);
-    color: #fff;
+    gap: 0.8rem;
+    padding: 0.7rem 1.1rem 0.7rem 0.7rem;
+    border-radius: 18px;
     font-size: var(--fs-xs);
     line-height: 1.4;
-    padding: 0.8rem 1rem;
-    animation-delay: 0.55s;
+    color: #fff;
+    background: rgba(11, 39, 49, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 20px 40px -20px rgba(3, 14, 18, 0.6);
+    animation: badge-in 1s var(--ease-out) both;
+  }
+  .hero__badge b {
+    font-weight: 650;
+  }
+  .hero__badge-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--orange);
+    color: #071c23;
+    flex: none;
+  }
+  .hero__badge-icon .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .hero__badge--mic {
+    right: 1rem;
+    top: 1rem;
+    animation-delay: 0.5s;
   }
   .hero__badge--mic b {
     color: var(--orange-on-dark);
-    font-weight: 600;
   }
-  .hero__badge--mic .icon {
-    width: 26px;
-    height: 26px;
-    color: var(--orange);
+  .hero__badge--gen {
+    left: -1.75rem;
+    bottom: 2.5rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    border-color: rgba(255, 255, 255, 0.6);
+    animation-delay: 0.7s;
+  }
+  .hero__badge--gen .hero__badge-icon {
+    background: var(--petrol-800);
+    color: var(--orange-on-dark);
+  }
+  .hero__badge--gen .icon {
+    fill: currentColor;
   }
   @keyframes badge-in {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(16px) scale(0.96);
     }
   }
+
+  /* Stats strip */
+  .hero__stats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+    border-top: 1px solid var(--dark-line);
+  }
+  .stat {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.6rem 1.5rem 0 0;
+    animation: rise 1s var(--ease-out) both;
+    animation-delay: calc(0.4s + var(--d) * 0.08s);
+  }
+  .stat + .stat {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--dark-line);
+  }
+  .stat__value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat:first-child .stat__value {
+    color: var(--orange-on-dark);
+  }
+  .stat__label {
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    color: var(--dark-muted);
+    max-width: 16em;
+  }
+
+  /* Services marquee along the bottom of the hero panel */
+  .marquee {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+    border-top: 1px solid var(--dark-line);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__list {
+    display: flex;
+    list-style: none;
+  }
+  .marquee__list li {
+    display: flex;
+    align-items: center;
+  }
+  .marquee__list li::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    margin-inline: 1.75rem;
+    background: var(--orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .marquee__list a {
+    display: block;
+    padding-block: 1.6rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem);
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s;
+  }
+  .marquee__list a:hover {
+    color: #fff;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+    }
+    .marquee__track {
+      animation: none;
+    }
+  }
+
   @media (max-width: 1023px) {
     .hero__inner {
       grid-template-columns: minmax(0, 1fr);
     }
     .hero__media {
-      max-width: 640px;
+      max-width: 620px;
     }
     .hero__img {
       aspect-ratio: 4 / 3;
     }
-    .hero__badge--exp {
+    .hero__badge--gen {
       left: 1rem;
       bottom: 1rem;
     }
+    .hero__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stat:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .stat:nth-child(n + 3) {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--dark-line);
+    }
   }
   @media (max-width: 640px) {
-    .hero__facts {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .hero__facts li,
-    .hero__facts li + li {
-      padding: 0.9rem 0;
-      border-left: 0;
-      border-bottom: 1px solid var(--dark-line);
-    }
-    .hero__facts strong {
-      display: inline;
-    }
     .hero__actions .btn {
       flex: 1 1 100%;
     }
-    .hero__badge--exp strong {
-      font-size: 2rem;
-    }
     .hero__badge--mic {
       display: none;
+    }
+    .stat,
+    .stat + .stat {
+      padding: 1.25rem 0.75rem 0 0;
+    }
+    .stat:nth-child(even) {
+      padding-left: 0.9rem;
     }
   }
 
@@ -610,18 +749,19 @@ const latest = reviews.slice(0, 8);
   /* WHY */
   .why__inner {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 3rem clamp(2.5rem, 6vw, 6rem);
     align-items: center;
   }
   .why__media {
     position: relative;
-    padding-bottom: 12%;
-    padding-right: 18%;
+    padding-bottom: 14%;
+    padding-right: 16%;
   }
   .why__img1 {
     aspect-ratio: 3 / 4;
     overflow: hidden;
+    border-radius: var(--r-xl);
   }
   .why__img1 :global(img),
   .why__img2 :global(img) {
@@ -637,7 +777,7 @@ const latest = reviews.slice(0, 8);
     aspect-ratio: 3 / 4;
     overflow: hidden;
     border-radius: var(--r-lg);
-    border: 6px solid var(--paper);
+    border: 8px solid var(--paper);
     box-shadow: var(--shadow);
   }
   .why__lead {
@@ -647,29 +787,50 @@ const latest = reviews.slice(0, 8);
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 2.5rem;
-    margin-top: 2.75rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--line-strong);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .pillar {
+    position: relative;
+    padding: 1.5rem 1.5rem 1.6rem;
+    border-radius: var(--r-lg);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s var(--ease-out);
+  }
+  .pillar:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .pillar__num {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-xs);
+    color: var(--petrol-400);
   }
   .pillar__icon {
     display: grid;
     place-items: center;
     width: 48px;
     height: 48px;
-    border-radius: var(--r);
-    background: #fff;
+    border-radius: 14px;
+    background: var(--orange-tint);
     color: var(--orange-ink);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
   .pillar__icon .icon {
     width: 24px;
     height: 24px;
   }
   .pillar__title {
-    font-size: 1.1rem;
-    margin-bottom: 0.4rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.45rem;
   }
   .pillar__text {
     font-size: var(--fs-small);
@@ -700,26 +861,29 @@ const latest = reviews.slice(0, 8);
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--petrol-700);
-    border: 1px solid var(--dark-line);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: var(--r-lg);
     overflow: hidden;
     text-decoration: none;
     color: var(--dark-ink);
     transition:
-      transform 0.45s var(--ease),
+      transform 0.5s var(--ease-out),
       border-color 0.3s,
       background-color 0.3s;
   }
   .tile:hover {
-    border-color: rgba(219, 105, 35, 0.6);
-    transform: translateY(-3px);
+    border-color: rgba(219, 105, 35, 0.55);
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-4px);
   }
   .tile--a {
     grid-row: span 2;
   }
   .tile__img {
     overflow: hidden;
+    margin: 8px 8px 0;
+    border-radius: 16px;
     background: var(--petrol-600);
   }
   .tile__img--white {
@@ -773,10 +937,13 @@ const latest = reviews.slice(0, 8);
     color: var(--dark-muted);
   }
   .tile__icon {
-    width: 32px;
-    height: 32px;
-    color: var(--orange);
-    margin-bottom: 0.75rem;
+    padding: 10px;
+    border-radius: 14px;
+    width: 52px;
+    height: 52px;
+    background: rgba(219, 105, 35, 0.14);
+    color: var(--orange-on-dark);
+    margin-bottom: 1rem;
   }
   .tile__more {
     display: inline-flex;
@@ -796,7 +963,7 @@ const latest = reviews.slice(0, 8);
     transition: transform 0.3s var(--ease);
   }
   .tile:hover .tile__more .icon {
-    transform: translateX(4px);
+    transform: translateX(4px) rotate(-45deg);
   }
   @media (max-width: 1023px) {
     .bento {
@@ -873,6 +1040,7 @@ const latest = reviews.slice(0, 8);
     background: #fff;
     color: var(--ink);
     cursor: pointer;
+    box-shadow: var(--shadow-sm);
     transition:
       background 0.2s,
       border-color 0.2s,

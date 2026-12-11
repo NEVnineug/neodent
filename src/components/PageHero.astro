@@ -22,7 +22,7 @@ const { t, l } = useI18n(Astro.url);
 const trail: Crumb[] = [{ label: t.home, href: l('/') }, ...crumbs];
 ---
 
-<section class:list={['phero', { 'phero--media': image }]}>
+<section class:list={['phero panel grain on-dark', { 'phero--media': image }]}>
   <Facets class="phero__facets" />
   <div class="container phero__inner">
     <div class="phero__text">
@@ -45,7 +45,7 @@ const trail: Crumb[] = [{ label: t.home, href: l('/') }, ...crumbs];
     </div>
     {
       image && (
-        <div class="phero__media facet-tl">
+        <div class="phero__media">
           <Img src={image} alt={imageAlt} sizes="(min-width: 1024px) 560px, 100vw" priority aspect={4 / 3} position={imagePosition} />
         </div>
       )
@@ -56,17 +56,22 @@ const trail: Crumb[] = [{ label: t.home, href: l('/') }, ...crumbs];
 <style>
   .phero {
     position: relative;
-    background: var(--petrol-800);
+    margin-top: calc(var(--frame) - var(--hdr-space));
+    background:
+      radial-gradient(55% 80% at 90% 10%, rgba(36, 80, 93, 0.85), transparent 70%),
+      var(--petrol-800);
     color: var(--dark-ink);
     overflow: hidden;
-    padding-block: clamp(2.25rem, 1.5rem + 3vw, 4rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    padding-top: calc(var(--header-h) + var(--hdr-inset) + clamp(1.75rem, 1rem + 3vw, 3.5rem));
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
   }
   .phero__facets {
     position: absolute;
     right: -6%;
     top: -12%;
     width: min(620px, 60vw);
-    color: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.06);
+    z-index: -1;
   }
   .phero--media .phero__facets {
     left: -10%;
@@ -104,7 +109,9 @@ const trail: Crumb[] = [{ label: t.home, href: l('/') }, ...crumbs];
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: var(--r-lg);
     background: var(--petrol-700);
+    box-shadow: 0 40px 80px -40px rgba(3, 14, 18, 0.7);
   }
   .phero__media :global(img) {
     width: 100%;
@@ -112,7 +119,11 @@ const trail: Crumb[] = [{ label: t.home, href: l('/') }, ...crumbs];
     object-fit: cover;
   }
   .crumbs ol {
-    display: flex;
+    display: inline-flex;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     flex-wrap: wrap;
     gap: 0.35rem 0.6rem;
     list-style: none;

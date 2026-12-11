@@ -21,7 +21,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="cta section" aria-labelledby={`${id}-title`}>
+<section class="cta section panel grain" aria-labelledby={`${id}-title`}>
   <Facets class="cta__facets" />
   <div class="container cta__inner">
     <div class="cta__text on-dark" data-reveal>
@@ -58,7 +58,10 @@ const {
 <style>
   .cta {
     position: relative;
-    background: var(--petrol-800);
+    background:
+      radial-gradient(50% 70% at 100% 0%, rgba(219, 105, 35, 0.16), transparent 70%),
+      radial-gradient(60% 80% at 0% 100%, rgba(36, 80, 93, 0.9), transparent 70%),
+      var(--petrol-800);
     color: var(--dark-ink);
     overflow: hidden;
   }
@@ -67,7 +70,8 @@ const {
     right: -120px;
     top: -140px;
     width: 640px;
-    color: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.05);
+    z-index: -1;
   }
   .cta__inner {
     position: relative;
@@ -126,15 +130,19 @@ const {
     text-decoration: underline;
   }
   .cta__meta .icon {
-    width: 17px;
-    height: 17px;
-    color: var(--orange);
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--orange-on-dark);
   }
   .cta__card {
     background: #fff;
     color: var(--ink);
-    border-radius: var(--r-lg);
-    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: calc(var(--r-xl) - 6px);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
     box-shadow: 0 40px 80px -40px rgba(3, 14, 18, 0.6);
   }
   .cta__card-title {

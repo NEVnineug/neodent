@@ -55,7 +55,12 @@ function initHeader() {
     if (!hoverable.matches) return;
     closeTimer = window.setTimeout(() => open(false), 160);
   });
-  toggle.addEventListener('click', () => open(!mega.classList.contains('is-open')));
+  // On hover devices the pointer has already opened the panel by the time it clicks,
+  // so a mouse click must not toggle it shut again; keyboard (detail 0) still toggles.
+  toggle.addEventListener('click', (e) => {
+    if (hoverable.matches && e.detail > 0) open(true);
+    else open(!mega.classList.contains('is-open'));
+  });
   mega.addEventListener('focusout', (e) => {
     if (!mega.contains(e.relatedTarget as Node)) open(false);
   });
